@@ -38,7 +38,13 @@ class ReaderHistoryEvent:
 
 @dataclass(frozen=True)
 class BorrowOutcomeRecord:
-    """Single reader exposure -> booklist borrow -> chapter-1 dropout observation."""
+    """Single reader exposure -> booklist borrow -> chapter-1 dropout observation.
+
+    The trailing ``*_metadata`` fields are optional transport/attribution data used by
+    late-sample backfill (补报) after a circuit-breaker version upgrade.  They never
+    change the CUPED statistics of the real-time path and default to ``None`` so
+    existing positional constructions remain valid.
+    """
 
     reader_id: str
     experiment_id: str
@@ -48,6 +54,15 @@ class BorrowOutcomeRecord:
     borrowed: bool
     chapter1_dropout: bool
     history_events: tuple[ReaderHistoryEvent, ...] = field(default_factory=tuple)
+    # Stable identity of the underlying borrow, used for retry idempotency.
+    borrow_id: str | None = None
+    book_id: str | None = None
+    # Catalog version / config hash in effect when the borrow occurred (the version
+    # a late backfill sample must be attributed to), not the version at report time.
+    borrow_catalog_version: int | None = None
+    borrow_config_hash: str | None = None
+    # Wall/ logical timestamp at which the outcome was reported (late arrival marker).
+    report_ts: int | None = None
 
 
 @dataclass(frozen=True)

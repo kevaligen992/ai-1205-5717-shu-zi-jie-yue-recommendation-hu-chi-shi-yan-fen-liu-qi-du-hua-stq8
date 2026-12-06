@@ -12,6 +12,12 @@ from ebook_ab_breaker.borrow_srm_detector import (
     SrmCheckResult,
     VariantTrafficObservation,
 )
+from ebook_ab_breaker.backfill_readback import (
+    BackfillReadbackService,
+    ReadbackPolicy,
+    parse_backfill_submission,
+    readback_result_to_dict,
+)
 from ebook_ab_breaker.core.ebook_wal import (
     CacheInvalidationKey,
     atomic_write_json,
@@ -65,12 +71,16 @@ def load_runtime_config(config_path: str | Path | None = None) -> dict[str, Any]
             "cooldown_windows": 3,
             "severe_lift_immediate_trip": 0.12,
         },
+        "readback": {
+            "max_pending_unreported": 0,
+            "block_restore_on_backfill_breach": True,
+        },
     }
     candidate = config_path or os.environ.get("EBOOK_AB_CONFIG")
     if candidate:
         loaded = read_json_safe(candidate, default=None)
         if isinstance(loaded, dict):
-            for section in ("cuped", "srm", "breaker"):
+            for section in ("cuped", "srm", "breaker", "readback"):
                 if isinstance(loaded.get(section), dict):
                     defaults[section].update(loaded[section])
             for scalar in ("total_slots", "default_layer_id"):
@@ -146,6 +156,19 @@ def parse_borrow_outcomes(raw_outcomes: Sequence[Mapping[str, Any]]) -> list[Bor
                 borrowed=bool(rec["borrowed"]),
                 chapter1_dropout=bool(rec["chapter1_dropout"]),
                 history_events=history,
+                borrow_id=(str(rec["borrow_id"]) if rec.get("borrow_id") is not None else None),
+                book_id=(str(rec["book_id"]) if rec.get("book_id") is not None else None),
+                borrow_catalog_version=(
+                    int(rec["borrow_catalog_version"])
+                    if rec.get("borrow_catalog_version") is not None
+                    else (int(rec["catalog_version"]) if rec.get("catalog_version") is not None else None)
+                ),
+                borrow_config_hash=(
+                    str(rec["borrow_config_hash"])
+                    if rec.get("borrow_config_hash") is not None
+                    else (str(rec["config_hash"]) if rec.get("config_hash") is not None else None)
+                ),
+                report_ts=(int(rec["report_ts"]) if rec.get("report_ts") is not None else None),
             )
         )
     return records
@@ -165,6 +188,7 @@ class EbookAbPipeline:
         cuped_cfg = self.config["cuped"]
         srm_cfg = self.config["srm"]
         breaker_cfg = self.config["breaker"]
+        readback_cfg = self.config.get("readback", {})
 
         self.slots_service = ShelfMutexSlotsService()
         self.assigner_service = ReaderFnvAssignerService()
@@ -188,9 +212,56 @@ class EbookAbPipeline:
         self.catalog_service = EbookExpCatalogService(self.state_dir / "ebook_catalog.db")
         self.audit_service = EbookAbAuditService(self.state_dir / "ebook_ab_audit.db")
 
+        # Late-sample backfill + read-back ramp recovery, sharing the exact
+        # runtime collaborators so the routing key always matches the evaluated
+        # breaker conclusion.  Its dedup ledger is a separate durable SQLite WAL.
+        self.backfill_service = BackfillReadbackService(
+            state_dir=self.state_dir,
+            monitor_service=self.monitor_service,
+            breaker_service=self.breaker_service,
+            slots_service=self.slots_service,
+            catalog_service=self.catalog_service,
+            assigner_service=self.assigner_service,
+            audit_service=self.audit_service,
+            policy=ReadbackPolicy(
+                cooldown_windows=int(breaker_cfg["cooldown_windows"]),
+                max_pending_unreported=int(readback_cfg.get("max_pending_unreported", 0)),
+                block_restore_on_backfill_breach=bool(
+                    readback_cfg.get("block_restore_on_backfill_breach", True)
+                ),
+            ),
+        )
+
     def close(self) -> None:
+        self.backfill_service.close()
         self.catalog_service.close()
         self.audit_service.close()
+
+    def submit_backfill(self, payload: Mapping[str, Any], layer_id: str | None = None) -> dict[str, Any]:
+        """Ingest a late backfill batch and apply per-experiment read-back ramp decisions."""
+        submission = parse_backfill_submission(
+            payload,
+            default_layer_id=layer_id or str(self.config["default_layer_id"]),
+        )
+        result = self.backfill_service.process_submission(submission)
+        return readback_result_to_dict(result)
+
+    def evaluate_readback(
+        self,
+        experiment_id: str,
+        layer_id: str | None = None,
+        *,
+        elapsed_cooldown_windows: int = 0,
+        extra_pending_count: int = 0,
+    ) -> dict[str, Any]:
+        """Re-run the read-back decision over all durable unique backfill reports."""
+        decision = self.backfill_service.evaluate_readback(
+            experiment_id,
+            layer_id=layer_id or str(self.config["default_layer_id"]),
+            elapsed_cooldown_windows=elapsed_cooldown_windows,
+            extra_pending_count=extra_pending_count,
+        )
+        return asdict(decision)
 
     def run_scenario(self, payload: Mapping[str, Any]) -> dict[str, Any]:
         """Execute full end-to-end allocation, assignment, guardrail evaluation, and trip propagation."""
@@ -320,6 +391,27 @@ class EbookAbPipeline:
             require_active_key=effective_key,
         )
 
+        # Optional late-sample backfill / read-back ramp loop.  When the scenario
+        # carries a "backfill" submission, durable dedup ingestion and the
+        # version-attributed restore/keep decision run against the exact breaker
+        # and routing state produced above.
+        backfill_result: dict[str, Any] | None = None
+        backfill_payload = payload.get("backfill")
+        if isinstance(backfill_payload, Mapping):
+            backfill_result = self.submit_backfill(backfill_payload, layer_id=default_layer)
+            latest_snapshot = self.catalog_service.get_active_snapshot(default_layer)
+            if latest_snapshot.catalog_version != effective_snapshot.catalog_version:
+                effective_snapshot = latest_snapshot
+                effective_key = CacheInvalidationKey(
+                    effective_snapshot.catalog_version,
+                    effective_snapshot.config_hash,
+                )
+                post_decisions, post_dispersion = self.assigner_service.assign_batch(
+                    reader_reqs,
+                    effective_snapshot,
+                    require_active_key=effective_key,
+                )
+
         integrity = self.audit_service.verify_integrity()
         manifest_path = self.audit_service.export_manifest(self.state_dir)
         summary_path = atomic_write_json(
@@ -346,6 +438,7 @@ class EbookAbPipeline:
             "srm_reports": {k: asdict(v) for k, v in srm_reports.items()},
             "dropout_reports": {k: asdict(v) for k, v in dropout_reports.items()},
             "trip_results": {k: asdict(v) for k, v in trip_results.items()},
+            "backfill_readback": backfill_result,
             "cache_propagation": {
                 "assigner_cache_invalidated": assigner_invalidated,
                 "assigner_total_invalidations": self.assigner_service.cache_invalidations,

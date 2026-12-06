@@ -160,6 +160,18 @@ def _cmd_srm(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_backfill(args: argparse.Namespace) -> int:
+    """Submit a late-sample backfill batch and apply the read-back ramp decision."""
+    payload = _load_json_input(args.input)
+    pipeline = EbookAbPipeline(state_dir=args.state_dir, config_path=args.config)
+    try:
+        result = pipeline.submit_backfill(payload)
+    finally:
+        pipeline.close()
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
 def _cmd_serve(args: argparse.Namespace) -> int:
     from ebook_ab_breaker.server import run_server
 
@@ -200,6 +212,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_srm = subparsers.add_parser("srm", help="Run Sample Ratio Mismatch chi-square check")
     p_srm.add_argument("--input", required=True, help="SRM observations JSON file path")
     p_srm.set_defaults(func=_cmd_srm)
+
+    p_bf = subparsers.add_parser(
+        "backfill",
+        help="Submit late borrow backfill with dedup and decide read-back traffic restoration",
+    )
+    p_bf.add_argument("--input", required=True, help="Backfill submission JSON file path")
+    p_bf.set_defaults(func=_cmd_backfill)
 
     p_srv = subparsers.add_parser("serve", help="Start pure-stdlib ThreadingHTTPServer API")
     p_srv.add_argument("--host", default="0.0.0.0")

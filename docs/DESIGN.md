@@ -21,6 +21,7 @@
 | 弃读滑坡熔断开关 | 根据连续违约、重度恶化、全弃读与 SRM 信号推进熔断状态机并签发止损凭证 | `POST /api/v1/ebook/breaker/trip` | `src/ebook_ab_breaker/dropoff_trip_switch/trip_breaker.py` `src/ebook_ab_breaker/dropoff_trip_switch/contracts.py` `src/ebook_ab_breaker/dropoff_trip_switch/service.py` | `tests/test_dropoff_trip_switch.py` |
 | 实验目录 WAL 版本库 | 以 SQLite WAL + 乐观锁提交版本化快照并校验失效传播 DAG 无环性 | `GET /api/v1/ebook/catalog` | `src/ebook_ab_breaker/ebook_exp_catalog/catalog_wal.py` `src/ebook_ab_breaker/ebook_exp_catalog/contracts.py` `src/ebook_ab_breaker/ebook_exp_catalog/service.py` | `tests/test_ebook_exp_catalog.py` |
 | 实验审计防篡改账本 | 记录零重叠槽位快照与熔断凭证并维护 SHA-256 哈希链及原子 JSON 导出 | `GET /api/v1/ebook/audit/records` | `src/ebook_ab_breaker/ebook_ab_audit/ab_audit_store.py` `src/ebook_ab_breaker/ebook_ab_audit/contracts.py` `src/ebook_ab_breaker/ebook_ab_audit/service.py` | `tests/test_ebook_ab_audit.py` |
+| 迟到补报与回读放量 | 接收熔断升版后迟到样本、按借阅时版本分队列 CUPED 评估、SQLite 幂等去重（重启有效）、慢读 pending 与冷却窗口记账、按实验组裁决恢复分流并保证并发结论一致 | `POST /api/v1/ebook/backfill/submit` `POST /api/v1/ebook/readback/decide` `POST /api/v1/ebook/readback/assign` | `src/ebook_ab_breaker/backfill_readback/contracts.py` `.../ledger.py` `.../readback.py` `.../service.py` | `tests/test_backfill_readback.py` |
 
 ## 3. 边界条件与可靠性设计
 
@@ -36,6 +37,9 @@
 | 时序防穿越与折外隔离 | 借阅后或未来时间窗阅读事件渗入 CUPED 协变量；直觉处理易导致：混用曝光后完读率拟合协变量均值和斜率 `theta`，造成未来信息泄露 | 严格按 `event_ts < exposure_ts` 过滤前置历史事件并冻结对照组基线参数 | `src/ebook_ab_breaker/dropout_burn_monitor/dropout_cuped.py:92` | `tests/test_dropout_burn_monitor.py::TestDropoutBurnMonitor::test_pre_experiment_covariate_rejects_post_borrow_leakage` |
 | 空集与零正样本安全评测 | 冷启动零借阅分桶 (`0/0`) 与 100% 全弃读失衡分桶评估；直觉处理易导致：直接计算 `dropout/borrow` 抛出 `ZeroDivisionError` 或因方差为 0 产生 `NaN` | 显式区分 `BUCKET_ZERO_BORROW` / `BUCKET_ALL_DROPOUT` 状态码并以 Wilson 区间兜底标准误 | `src/ebook_ab_breaker/dropout_burn_monitor/dropout_cuped.py:208` | `tests/test_dropout_burn_monitor.py::TestDropoutBurnMonitor::test_zero_borrow_and_empty_exposure_safe` |
 | 版本与参数变更缓存自动失效 | 熔断切回控制组或目录更新后下游缓存复用陈旧快照；直觉处理易导致：仅按 `layer_id` 缓存槽位、FNV 路由与 CUPED 基线，熔断后仍返回旧实验组 | 绑定 `(catalog_version, config_hash)` 失效键与无环传播 DAG，版本跃迁时强制驱逐三方缓存 | `src/ebook_ab_breaker/core/ebook_wal.py:46` | `tests/test_ebook_ab_pipeline.py::TestEbookAbPipeline::test_degraded_sample_pipeline_trips_and_propagates_cache_invalidation` |
+| 熔断升版后迟到样本的版本归属 | 慢读借阅的弃读结果在熔断升版后才补报；直觉处理易导致：按当前活跃版本评估旧样本、被 stale 键拒绝，或把旧版风险错误归因到新配置 | 补报携带 `borrow_catalog_version`，以借阅时版本键走独立队列 CUPED 评估（不污染活跃基线缓存），按实验/版本分队列裁决 | `src/ebook_ab_breaker/backfill_readback/service.py` `src/ebook_ab_breaker/dropout_burn_monitor/service.py` | `tests/test_backfill_readback.py::TestBackfillReadbackFlow::test_clean_old_version_backfill_with_elapsed_cooldown_restores_split` |
+| 重试上报重复计数与重启丢失去重 | 同一笔借阅的补报重试（含进程重启后）被当成新样本，弃读率分母虚高、裁决被污染 | 稳定幂等键（显式 key→borrow_id→身份指纹）+ SQLite `PRIMARY KEY`/`INSERT OR IGNORE` 去重，冲突累加 `duplicate_count`，载荷持久化后可重建队列 | `src/ebook_ab_breaker/backfill_readback/ledger.py` | `tests/test_backfill_readback.py::TestBackfillReadbackFlow::test_retry_report_dedup_in_process_and_after_restart` |
+| 冷却窗口已过但补报/慢读未齐的放量裁决 | 旧版补报可能揭出继续停跑的风险；已过完的冷却窗口不能作废；部分慢读借阅仍未回报；并发补报与恢复可能让分流结论与评估错位 | 冷却窗口同构信用入账；裁决按风险＞冷却＞pending＞恢复的安全优先级；层锁内完成评估-发布-键绑定-routing head，路由与结论同键 | `src/ebook_ab_breaker/backfill_readback/readback.py` `src/ebook_ab_breaker/dropoff_trip_switch/trip_breaker.py` | `tests/test_backfill_readback.py::TestBackfillReadbackFlow::test_pending_slow_reads_defer_and_final_reports_restore` `tests/test_backfill_readback.py::TestConcurrentBackfillRestoreConsistency` |
 
 ## 4. 核心不变式与一致性约束
 
@@ -43,6 +47,7 @@
 - **多阶段缓存一致性**：熔断后新快照的 `(catalog_version, config_hash)` 同步传播至 `shelf_mutex_slots`、`reader_fnv_assigner` 与 `dropout_burn_monitor`，使用旧版本键访问直接返回显式 stale 错误码。
 - **统计参照精度不变量**：$df=1, 2$ 下 `chi_square_upper_tail_p` 相对封闭解析解误差 `< 1e-11`；`WelfordAccumulator` 在 `1e5` 偏置下样本方差误差 `< 1e-12`。
 - **账本哈希链防篡改不变量**：`ebook_ab_audit` 对每条快照与熔断凭证计算递推 SHA-256 摘要，篡改任意持久化字段必被 `verify_integrity()` 检出。
+- **补报幂等与结论对应不变量**：同一幂等键的补报在进程内与重启后只计一次（`backfill_reports` 主键 + 持久化载荷）；任一时刻 `readback_routing_head(layer, experiment)` 的 `(catalog_version, config_hash, routed_to_control)` 必须等于当前生效槽位快照中该实验区间的键与 `is_tripped_to_control` 标志，且该结论由 `evaluation_digest` 绑定到具体版本队列评估。
 
 ## 5. 运行边界与非目标范围
 

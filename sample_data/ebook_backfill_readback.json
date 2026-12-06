@@ -1,0 +1,2558 @@
+{
+  "layer_id": "shelf_home_rec_v1",
+  "total_slots": 10000,
+  "hash_salt": "ebook_shelf_salt_v1",
+  "experiments": [
+    {
+      "experiment_id": "exp_booklist_quality_v4",
+      "layer_id": "shelf_home_rec_v1",
+      "traffic_ratio": 1.0,
+      "variants": [
+        {
+          "variant_id": "control_base",
+          "weight": 0.5,
+          "is_control": true
+        },
+        {
+          "variant_id": "quality_feed_v4",
+          "weight": 0.5,
+          "is_control": false
+        }
+      ],
+      "description": "Booklist quality feed v4 read-back recovery demo"
+    }
+  ],
+  "targeting_rules": [],
+  "borrow_outcomes": [
+    {
+      "reader_id": "realtime_c_0",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:0",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_1",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:1",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_2",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:2",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_3",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:3",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_4",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:4",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_5",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:5",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_6",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:6",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_7",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:7",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_8",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:8",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_9",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:9",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_10",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:10",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_11",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:11",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_12",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:12",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_13",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:13",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_14",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:14",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_15",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:15",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_16",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:16",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_17",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:17",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_18",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:18",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_19",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:19",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_20",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:20",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_21",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:21",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_22",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:22",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_23",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:23",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_24",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:24",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_25",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:25",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_26",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:26",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_27",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:27",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_28",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:28",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_c_29",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:c:29",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_0",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:0",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_1",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:1",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_2",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:2",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_3",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:3",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_4",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:4",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_5",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:5",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_6",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:6",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_7",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:7",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_8",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:8",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_9",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:9",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_10",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:10",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_11",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:11",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_12",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:12",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_13",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:13",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_14",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:14",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_15",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:15",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_16",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:16",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_17",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:17",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_18",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:18",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_19",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:19",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_20",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:20",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_21",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:21",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_22",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:22",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_23",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:23",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_24",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:24",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_25",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:25",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_26",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:26",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_27",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:27",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_28",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:28",
+      "borrow_catalog_version": 1
+    },
+    {
+      "reader_id": "realtime_t_29",
+      "experiment_id": "exp_booklist_quality_v4",
+      "variant_id": "quality_feed_v4",
+      "is_control": false,
+      "exposure_ts": 1000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 880,
+          "chapter_completion_rate": 0.71
+        }
+      ],
+      "borrow_id": "realtime:borrow:exp_booklist_quality_v4:t:29",
+      "borrow_catalog_version": 1
+    }
+  ],
+  "reader_requests": [
+    {
+      "reader_id": "demo_reader_0",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_1",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_2",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_3",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_4",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_5",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_6",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_7",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_8",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_9",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_10",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_11",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_12",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_13",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_14",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_15",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_16",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_17",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_18",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_19",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_20",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_21",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_22",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_23",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_24",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_25",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_26",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_27",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_28",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_29",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_30",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_31",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_32",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_33",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_34",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_35",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_36",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_37",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_38",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_39",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_40",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_41",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_42",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_43",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_44",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_45",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_46",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_47",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_48",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_49",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_50",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_51",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_52",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_53",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_54",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_55",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_56",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_57",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_58",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_59",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_60",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_61",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_62",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_63",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_64",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_65",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_66",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_67",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_68",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_69",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_70",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_71",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_72",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_73",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_74",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_75",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_76",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_77",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_78",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    },
+    {
+      "reader_id": "demo_reader_79",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 2000
+    }
+  ],
+  "backfill": {
+    "batch_id": "late_backfill_v1_cohort_001",
+    "elapsed_cooldown_windows": 3,
+    "source_catalog_version": 1,
+    "reports": [
+      {
+        "reader_id": "latev1_c_0",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": true,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:0",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_1",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": true,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:1",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_2",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": true,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:2",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_3",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": true,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:3",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_4",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:4",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_5",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:5",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_6",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:6",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_7",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:7",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_8",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:8",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_9",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:9",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_10",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:10",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_11",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:11",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_12",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:12",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_13",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:13",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_14",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:14",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_15",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:15",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_16",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:16",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_17",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:17",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_18",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:18",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_19",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:19",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_20",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:20",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_21",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:21",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_22",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:22",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_23",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:23",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_24",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:24",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_25",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:25",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_26",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:26",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_27",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:27",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_28",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:28",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_c_29",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "control_base",
+        "is_control": true,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:c:29",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_0",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": true,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:0",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_1",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": true,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:1",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_2",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:2",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_3",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:3",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_4",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:4",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_5",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:5",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_6",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:6",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_7",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:7",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_8",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:8",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_9",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:9",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_10",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:10",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_11",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:11",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_12",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:12",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_13",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:13",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_14",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:14",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_15",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:15",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_16",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:16",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_17",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:17",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_18",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:18",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_19",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:19",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_20",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:20",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_21",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:21",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_22",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:22",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_23",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:23",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_24",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:24",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_25",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:25",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_26",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:26",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_27",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:27",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_28",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:28",
+        "borrow_catalog_version": 1
+      },
+      {
+        "reader_id": "latev1_t_29",
+        "experiment_id": "exp_booklist_quality_v4",
+        "variant_id": "quality_feed_v4",
+        "is_control": false,
+        "exposure_ts": 900,
+        "borrowed": true,
+        "chapter1_dropout": false,
+        "history_events": [
+          {
+            "event_ts": 780,
+            "chapter_completion_rate": 0.71
+          }
+        ],
+        "borrow_id": "latev1:borrow:exp_booklist_quality_v4:t:29",
+        "borrow_catalog_version": 1
+      }
+    ],
+    "pending_borrows": []
+  }
+}

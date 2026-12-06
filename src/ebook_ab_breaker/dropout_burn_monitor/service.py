@@ -98,6 +98,52 @@ class DropoutBurnMonitorService:
             z_trip_threshold=self._z_trip_threshold,
         )
 
+    def evaluate_versioned_cohort(
+        self,
+        experiment_id: str,
+        records: Sequence[BorrowOutcomeRecord],
+        borrow_key: CacheInvalidationKey,
+    ) -> ExperimentDropoutReport:
+        """Evaluate a late/backfill cohort attributed to the borrow-time version.
+
+        Late samples can arrive after the breaker already advanced the active
+        ``(catalog_version, config_hash)`` key.  This path evaluates the cohort
+        under its *borrow-time* key and fits its CUPED baseline from the cohort's
+        own control records, without touching or evicting the active-version
+        baseline cache used by the real-time pipeline.  Stale-key rejection never
+        applies here: accepting delayed samples is the point of the backfill path.
+        """
+        cohort_records = [r for r in records if r.experiment_id == experiment_id]
+        control_records = [r for r in cohort_records if r.is_control]
+        baseline = fit_cuped_baseline(
+            control_records=control_records,
+            experiment_id=experiment_id,
+            catalog_version=borrow_key.catalog_version,
+            config_hash=borrow_key.config_hash,
+            eps=self._eps,
+            min_samples=min(self._min_sample_size, 5),
+        )
+        return evaluate_experiment_dropout(
+            experiment_id=experiment_id,
+            records=cohort_records,
+            catalog_version=borrow_key.catalog_version,
+            config_hash=borrow_key.config_hash,
+            frozen_baseline=baseline,
+            eps=self._eps,
+            min_sample_size=self._min_sample_size,
+            dropout_lift_trip_threshold=self._dropout_lift_trip_threshold,
+            z_trip_threshold=self._z_trip_threshold,
+        )
+
+    def accept_late_samples(
+        self,
+        experiment_id: str,
+        records: Sequence[BorrowOutcomeRecord],
+        borrow_key: CacheInvalidationKey,
+    ) -> ExperimentDropoutReport:
+        """Domain-language alias for :meth:`evaluate_versioned_cohort`."""
+        return self.evaluate_versioned_cohort(experiment_id, records, borrow_key)
+
     def invalidate_all(self) -> None:
         """Evict all cached CUPED baselines upon global catalog or breaker reset."""
         self._baseline_cache.clear()

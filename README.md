@@ -20,6 +20,7 @@
 | `dropoff_trip_switch` | 首章弃读滑坡熔断状态机（连续违约/重度恶化/全弃读/SRM 立即止损、冷却滞回与凭证签发） | `DropoffTripSwitchService` |
 | `ebook_exp_catalog` | SQLite WAL 实验目录与快照版本库、乐观锁并发校验、DAG 缓存失效拓扑校验 | `EbookExpCatalogService` |
 | `ebook_ab_audit` | 生效槽位快照与熔断凭证防篡改哈希链账本、只读挂载自动回退临时目录与原子 JSON 导出 | `EbookAbAuditService` |
+| `backfill_readback` | 熔断升版后迟到样本补报：借阅发生时版本归属、持久化幂等去重（重启有效）、慢读 pending 记账、冷却窗口信用、按实验组裁决恢复分流与并发结论一致性 | `BackfillReadbackService` |
 
 ## 快速运行
 
@@ -60,5 +61,12 @@ docker compose up --build
 - `POST /api/v1/ebook/dropout/evaluate`：执行 CUPED 首章弃读率护栏评估
 - `POST /api/v1/ebook/srm/check`：执行样本比例失衡卡方检验
 - `POST /api/v1/ebook/breaker/trip`：触发熔断并传播 `(catalog_version, config_hash)` 缓存失效
-- `POST /api/v1/ebook/pipeline/run`：运行端到端全链路编排
+- `POST /api/v1/ebook/backfill/submit`：提交熔断升版后的迟到补报（按借阅时版本归账、SQLite 幂等去重、自动裁决回读放量）
+- `POST /api/v1/ebook/readback/decide`：基于台账内全部唯一补报重新裁决恢复/保持
+- `GET /api/v1/ebook/readback/state`：查询补报去重统计、慢读 pending、决策日志与路由结论头
+- `POST /api/v1/ebook/readback/assign`：在补报/恢复临界区内按与弃读评估对应的熔断结论分流读者
+- `POST /api/v1/ebook/pipeline/run`：运行端到端全链路编排（payload 可带 `backfill` 段一次跑通补报回读）
 - `GET /api/v1/ebook/audit/records`：查询防篡改快照账本与止损熔断凭证
+
+补报回读的完整契约与裁决表见 [docs/BACKFILL_READBACK.md](docs/BACKFILL_READBACK.md)；
+一键演示：`PYTHONPATH=src python3 -m ebook_ab_breaker.cli demo --input sample_data/ebook_backfill_readback.json`。

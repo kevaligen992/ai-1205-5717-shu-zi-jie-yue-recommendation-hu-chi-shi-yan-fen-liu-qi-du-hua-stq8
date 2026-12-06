@@ -15,6 +15,7 @@
 | `弃读滑坡熔断开关` | 根据连续违约、重度恶化、全弃读与 SRM 信号推进熔断状态机并签发止损凭证 | `src/ebook_ab_breaker/dropoff_trip_switch/trip_breaker.py` `src/ebook_ab_breaker/dropoff_trip_switch/contracts.py` `src/ebook_ab_breaker/dropoff_trip_switch/service.py` | `tests/test_dropoff_trip_switch.py` |
 | `实验目录 WAL 版本库` | 以 SQLite WAL + 乐观锁提交版本化快照并校验失效传播 DAG 无环性 | `src/ebook_ab_breaker/ebook_exp_catalog/catalog_wal.py` `src/ebook_ab_breaker/ebook_exp_catalog/contracts.py` `src/ebook_ab_breaker/ebook_exp_catalog/service.py` | `tests/test_ebook_exp_catalog.py` |
 | `实验审计防篡改账本` | 记录零重叠槽位快照与熔断凭证并维护 SHA-256 哈希链及原子 JSON 导出 | `src/ebook_ab_breaker/ebook_ab_audit/ab_audit_store.py` `src/ebook_ab_breaker/ebook_ab_audit/contracts.py` `src/ebook_ab_breaker/ebook_ab_audit/service.py` | `tests/test_ebook_ab_audit.py` |
+| `迟到补报与回读放量` | 熔断升版后迟到样本接收、借阅时版本归属、持久化幂等去重、慢读 pending 与冷却信用、按实验组裁决恢复分流、并发结论一致性 | `src/ebook_ab_breaker/backfill_readback/contracts.py` `ledger.py` `readback.py` `service.py`（便捷入口 `src/ebook_ab_breaker/readback.py`） | `tests/test_backfill_readback.py` |
 
 ## 关键工程约束与不变量
 
@@ -28,3 +29,4 @@
 | INV-06 | 借阅后或未来时间窗阅读事件渗入 CUPED 协变量：严格按 `event_ts < exposure_ts` 过滤前置历史事件并冻结对照组基线参数 | `src/ebook_ab_breaker/dropout_burn_monitor/dropout_cuped.py:92` | `tests/test_dropout_burn_monitor.py::TestDropoutBurnMonitor::test_pre_experiment_covariate_rejects_post_borrow_leakage` |
 | INV-07 | 冷启动零借阅分桶 (`0/0`) 与 100% 全弃读失衡分桶评估：显式区分 `BUCKET_ZERO_BORROW` / `BUCKET_ALL_DROPOUT` 状态码并以 Wilson 区间兜底标准误 | `src/ebook_ab_breaker/dropout_burn_monitor/dropout_cuped.py:208` | `tests/test_dropout_burn_monitor.py::TestDropoutBurnMonitor::test_zero_borrow_and_empty_exposure_safe` |
 | INV-08 | 熔断切回控制组或目录更新后下游缓存复用陈旧快照：绑定 `(catalog_version, config_hash)` 失效键与无环传播 DAG，版本跃迁时强制驱逐三方缓存 | `src/ebook_ab_breaker/core/ebook_wal.py:46` | `tests/test_ebook_ab_pipeline.py::TestEbookAbPipeline::test_degraded_sample_pipeline_trips_and_propagates_cache_invalidation` |
+| INV-09 | 熔断升版后迟到补报的版本归属、重试去重与并发结论对应：补报按借阅时版本分队列评估；幂等键 + SQLite 主键保证重试/重启不重复计数；层锁内完成评估-裁决-发布-路由头绑定，routing head 键与生效快照及区间跳闸标志一致 | `src/ebook_ab_breaker/backfill_readback/service.py` `src/ebook_ab_breaker/backfill_readback/ledger.py` | `tests/test_backfill_readback.py`（含 `TestConcurrentBackfillRestoreConsistency` 与重启去重用例） |

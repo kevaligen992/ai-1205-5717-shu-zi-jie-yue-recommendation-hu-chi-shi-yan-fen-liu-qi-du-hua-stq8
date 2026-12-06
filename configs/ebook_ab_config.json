@@ -18,5 +18,9 @@
     "consecutive_breaches_to_trip": 2,
     "cooldown_windows": 3,
     "severe_lift_immediate_trip": 0.12
+  },
+  "readback": {
+    "max_pending_unreported": 0,
+    "block_restore_on_backfill_breach": true
   }
 }

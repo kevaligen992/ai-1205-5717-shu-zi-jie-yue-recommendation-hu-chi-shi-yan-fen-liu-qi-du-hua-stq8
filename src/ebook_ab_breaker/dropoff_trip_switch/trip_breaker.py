@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from ebook_ab_breaker.borrow_srm_detector.contracts import SrmCheckResult
 from ebook_ab_breaker.core.ebook_wal import canonical_config_hash, utc_now_iso
 from ebook_ab_breaker.dropout_burn_monitor.contracts import (
@@ -49,6 +51,45 @@ def initial_breaker_state(
         last_trip_reason=TRIP_REASON_NONE,
         catalog_version=catalog_version,
         config_hash=config_hash,
+    )
+
+
+def credit_elapsed_cooldown(
+    prior: BreakerWindowState,
+    elapsed_windows: int,
+) -> BreakerWindowState:
+    """Credit cooldown windows that have already elapsed outside an evaluation.
+
+    Late backfill for slow-reading borrows can arrive long after the trip; the
+    cooldown windows consumed while waiting for those reports still count.  Each
+    credited window applies the same clean-window hysteresis as
+    :func:`evaluate_breaker_transition` while ``TRIPPED_CONTROL``:
+    ``cooldown_remaining`` decrements and reaching zero returns the state to
+    ``CLOSED`` with the trip reason cleared.  The catalog version/hash are left
+    untouched because snapshot publication is orchestrated by the read-back
+    ramp service, which binds the published routing key afterwards.
+    """
+    windows = max(0, int(elapsed_windows))
+    if windows == 0 or prior.state != STATE_TRIPPED_CONTROL:
+        return prior
+
+    remaining = prior.cooldown_remaining
+    next_state = prior.state
+    trip_reason = prior.last_trip_reason
+    for _ in range(windows):
+        if next_state != STATE_TRIPPED_CONTROL:
+            break
+        if remaining > 1:
+            remaining -= 1
+        else:
+            remaining = 0
+            next_state = STATE_CLOSED
+            trip_reason = TRIP_REASON_NONE
+    return replace(
+        prior,
+        state=next_state,
+        cooldown_remaining=remaining,
+        last_trip_reason=trip_reason,
     )
 
 

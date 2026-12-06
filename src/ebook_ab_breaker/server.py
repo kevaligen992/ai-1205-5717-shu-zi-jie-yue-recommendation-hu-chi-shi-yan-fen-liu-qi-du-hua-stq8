@@ -13,6 +13,7 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from ebook_ab_breaker import __version__
+from ebook_ab_breaker.backfill_readback import BackfillReadbackError
 from ebook_ab_breaker.borrow_srm_detector import SrmDetectorError, VariantTrafficObservation
 from ebook_ab_breaker.core.ebook_wal import CacheInvalidationKey
 from ebook_ab_breaker.dropout_burn_monitor import DropoutMonitorError
@@ -36,6 +37,10 @@ ROUTES_INDEX: tuple[dict[str, str], ...] = (
     {"method": "POST", "path": "/api/v1/ebook/dropout/evaluate", "summary": "Evaluate leakage-free CUPED chapter-1 dropout rate"},
     {"method": "POST", "path": "/api/v1/ebook/srm/check", "summary": "Run LogSumExp-stabilized chi-square SRM check"},
     {"method": "POST", "path": "/api/v1/ebook/breaker/trip", "summary": "Manually trip an experiment to control and propagate cache invalidation"},
+    {"method": "POST", "path": "/api/v1/ebook/backfill/submit", "summary": "Submit late borrow backfill with durable retry dedup and version attribution"},
+    {"method": "POST", "path": "/api/v1/ebook/readback/decide", "summary": "Re-evaluate accumulated backfill and decide restore/hold ramp"},
+    {"method": "GET", "path": "/api/v1/ebook/readback/state", "summary": "Inspect backfill ledger, pending slow reads, decisions, and routing heads"},
+    {"method": "POST", "path": "/api/v1/ebook/readback/assign", "summary": "Assign readers under the serialized read-back routing conclusion"},
     {"method": "POST", "path": "/api/v1/ebook/pipeline/run", "summary": "Execute full end-to-end allocation, assignment, guardrail, and audit pipeline"},
 )
 
@@ -75,6 +80,9 @@ class EbookApiApplication:
                     "vouchers": [asdict(v) for v in self.pipeline.audit_service.list_vouchers()],
                     "integrity": asdict(self.pipeline.audit_service.verify_integrity()),
                 }
+            if path == "/api/v1/ebook/readback/state":
+                layer_id = query.get("layer_id", [default_layer])[0]
+                return HTTPStatus.OK, self.pipeline.backfill_service.state_overview(layer_id)
             return HTTPStatus.NOT_FOUND, {"error_code": "ERR_ROUTE_NOT_FOUND", "message": f"Unknown GET route {path}"}
 
     def handle_post(self, path: str, body: dict[str, Any]) -> tuple[int, dict[str, Any]]:
@@ -189,6 +197,39 @@ class EbookApiApplication:
                     "invalidation_event": asdict(evt),
                 }
 
+            if path == "/api/v1/ebook/backfill/submit":
+                result = self.pipeline.submit_backfill(body, layer_id=str(body.get("layer_id", default_layer)))
+                return HTTPStatus.OK, result
+
+            if path == "/api/v1/ebook/readback/decide":
+                experiment_id = str(body["experiment_id"])
+                layer_id = str(body.get("layer_id", default_layer))
+                decision = self.pipeline.evaluate_readback(
+                    experiment_id,
+                    layer_id=layer_id,
+                    elapsed_cooldown_windows=int(body.get("elapsed_cooldown_windows", 0) or 0),
+                    extra_pending_count=int(body.get("extra_pending_count", 0) or 0),
+                )
+                return HTTPStatus.OK, decision
+
+            if path == "/api/v1/ebook/readback/assign":
+                layer_id = str(body.get("layer_id", default_layer))
+                reqs = [
+                    ReaderAssignmentRequest(
+                        reader_id=str(r["reader_id"]),
+                        layer_id=str(r.get("layer_id", layer_id)),
+                        audience_segment=str(r.get("audience_segment", "general")),
+                        request_ts=int(r.get("request_ts", 0)),
+                    )
+                    for r in body.get("reader_requests", ())
+                ]
+                decisions, dispersion, heads = self.pipeline.backfill_service.route_readers(reqs, layer_id)
+                return HTTPStatus.OK, {
+                    "dispersion": asdict(dispersion),
+                    "decisions": [asdict(d) for d in decisions],
+                    "routing_heads": {k: asdict(v) for k, v in heads.items()},
+                }
+
             if path == "/api/v1/ebook/pipeline/run":
                 result = self.pipeline.run_scenario(body)
                 return HTTPStatus.OK, result
@@ -238,7 +279,7 @@ def make_handler_class(app: EbookApiApplication) -> type[BaseHTTPRequestHandler]
 
             try:
                 status, payload = app.handle_post(parsed.path, body)
-            except (SlotAllocationError, ReaderAssignerError, DropoutMonitorError, SrmDetectorError) as exc:
+            except (SlotAllocationError, ReaderAssignerError, DropoutMonitorError, SrmDetectorError, BackfillReadbackError) as exc:
                 status, payload = HTTPStatus.UNPROCESSABLE_ENTITY, {"error_code": exc.code, "message": exc.message}
             except CatalogError as exc:
                 status, payload = HTTPStatus.CONFLICT, {"error_code": exc.code, "message": exc.message}

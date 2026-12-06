@@ -154,6 +154,74 @@ class ShelfMutexSlotsService:
         self._store_snapshot(updated)
         return updated
 
+    def adopt_snapshot(self, snapshot: SlotAllocationSnapshot) -> None:
+        """Adopt a persisted snapshot (e.g. reloaded from the catalog after restart).
+
+        The in-memory slot service otherwise only knows snapshots allocated in this
+        process; the readback/ramp orchestrator uses this to restore the cached
+        interval index for a catalog-committed snapshot.
+        """
+        self._store_snapshot(snapshot)
+
+    def restore_experiment_split(
+        self,
+        layer_id: str,
+        restored_experiment_ids: set[str] | frozenset[str] | tuple[str, ...],
+        new_catalog_version: int,
+    ) -> SlotAllocationSnapshot:
+        """Clear the breaker-to-control flag for read-back-approved experiments.
+
+        This is the symmetric counterpart of :meth:`apply_breaker_trip`: an
+        experiment whose late backfill is clean and whose cooldown has elapsed
+        resumes its original A/B split (treatment variants receive FNV-routed
+        traffic again).  The slot geometry is unchanged; only the routing flag
+        and the composite ``(catalog_version, config_hash)`` key advance.
+        """
+        restored = set(restored_experiment_ids)
+        current = self.get_snapshot(layer_id)
+        updated_intervals = tuple(
+            SlotInterval(
+                experiment_id=iv.experiment_id,
+                layer_id=iv.layer_id,
+                slot_start=iv.slot_start,
+                slot_end=iv.slot_end,
+                control_variant_id=iv.control_variant_id,
+                variant_ranges=iv.variant_ranges,
+                is_tripped_to_control=(
+                    False if iv.experiment_id in restored else iv.is_tripped_to_control
+                ),
+            )
+            for iv in current.intervals
+        )
+        validate_half_open_intervals(updated_intervals, total_slots=current.total_slots)
+        new_hash = canonical_config_hash(
+            {
+                "layer_id": current.layer_id,
+                "total_slots": current.total_slots,
+                "hash_salt": current.hash_salt,
+                "intervals": [
+                    (iv.experiment_id, iv.slot_start, iv.slot_end, iv.is_tripped_to_control)
+                    for iv in updated_intervals
+                ],
+                "resolved_rules": [(r.rule_id, r.experiment_id) for r in current.resolved_rules],
+                "restore": sorted(restored),
+            }
+        )
+        updated = SlotAllocationSnapshot(
+            layer_id=current.layer_id,
+            total_slots=current.total_slots,
+            catalog_version=new_catalog_version,
+            config_hash=new_hash,
+            hash_salt=current.hash_salt,
+            intervals=updated_intervals,
+            unallocated_ranges=current.unallocated_ranges,
+            resolved_rules=current.resolved_rules,
+            rule_conflicts=current.rule_conflicts,
+            conserved_slot_sum=current.conserved_slot_sum,
+        )
+        self._store_snapshot(updated)
+        return updated
+
     def invalidate_cache(self, layer_id: str | None = None) -> None:
         """Clear cached snapshots on catalog version rollback or reset."""
         if layer_id is None:

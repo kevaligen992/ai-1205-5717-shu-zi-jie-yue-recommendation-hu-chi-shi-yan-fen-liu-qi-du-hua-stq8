@@ -26,3 +26,11 @@
 - **复合缓存失效键**：`CacheInvalidationKey(catalog_version, config_hash)`，其中 `config_hash` 为规范化 JSON 的 SHA-256 摘要。任何熔断触发或目录更新均递增 `catalog_version`、重算 `config_hash`，并沿校验过无环性的失效 DAG 广播至 `shelf_mutex_slots`、`reader_fnv_assigner` 与 `dropout_burn_monitor`。
 - **WAL 持久化与只读回退**：SQLite 启用 `PRAGMA journal_mode=WAL; synchronous=NORMAL; busy_timeout=5000`；当目标路径不可写（如只读挂载 `/work`）时，自动探测并回退至系统临时目录，JSON 报告采用临时文件 `fsync` + `os.replace` 原子落盘。
 - **防篡改哈希链**：`ebook_ab_audit` 中每条生效快照与熔断凭证均按 `entry_digest = sha256(previous_digest + canonical_payload)` 串联成链，支持全表逐行校验。
+
+### 1.6 `backfill_readback` 迟到补报与回读放量契约
+- **迟到样本接收与版本归属**：熔断升版（`catalog_version` 递增、`config_hash` 变更）后到达的借阅结果必须被接收；每条补报以 `borrow_catalog_version`（缺失时回退批次 `source_catalog_version`）标记**借阅发生时**的目录版本，评估使用该版本的 `CacheInvalidationKey` 与队列自带 control 基线（`DropoutBurnMonitorService.evaluate_versioned_cohort`），不得触发活跃键 stale 拒绝，也不得驱逐活跃 CUPED 基线缓存。
+- **分组独立评估**：按 `(experiment_id, borrow_catalog_version)` 分队列评估 CUPED 弃读提升；一次提交涉及的各实验独立产出 `ReadbackRampDecision`；同层快照发布只翻转被裁决实验的 `is_tripped_to_control`，不影响其他实验。
+- **幂等去重与重启有效**：幂等键优先级为显式 `report_key` → `borrow_id` → 借阅身份字段（`experiment_id/reader_id/variant_id/exposure_ts/book_id/borrowed`）的规范化 SHA-256 指纹；SQLite 表 `backfill_reports.report_key` 为主键，冲突仅累加 `duplicate_count` 且不覆盖首条载荷，完整载荷落盘，进程重启后同一笔借阅重试仍只计一次。
+- **冷却窗口信用**：`credit_elapsed_cooldown(state, n)` 对已过完的 n 个冷却窗口按状态机干净窗口同构递减（归零回 `CLOSED` 并清理由）；迟到补报本身检出风险时冷却重置为 `cooldown_windows`。
+- **放量裁决优先级**：`KEEP_TRIPPED_BACKFILL_RISK`（任一队列风险）＞ `HOLD_COOLDOWN`（冷却剩余）＞ `DEFER_PENDING_REPORTS`（未回报慢读数 > `ReadbackPolicy.max_pending_unreported`，默认 0）＞ `ALREADY_ROUTING_SPLIT` ＞ `RESTORE_SPLIT`；恢复动作发布 `is_tripped_to_control=False` 的新快照、记录审计、同步 assigner/monitor，并把熔断状态绑定到发布的 `(catalog_version, config_hash)`。
+- **并发对应不变量**：同一 `layer_id` 的“去重→评估→裁决→发布→绑定→routing head”与 `route_readers` 共用一把可重入锁；`readback_routing_head` 记录的结论键必须等于当前生效快照键，且 `routed_to_control` 与快照区间标志一致；路由决策的 `routing_reason` 必须与该结论对应（跳闸键下实验读者一律 `BREAKER_TRIPPED_TO_CONTROL` 到 control 变体）。
