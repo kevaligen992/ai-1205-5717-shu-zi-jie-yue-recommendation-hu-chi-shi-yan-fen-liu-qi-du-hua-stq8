@@ -1,0 +1,10 @@
+services:
+  ebook-ab-breaker:
+    build: .
+    container_name: ebook-ab-breaker-5717
+    ports:
+      - "${PORT:-18617}:8000"
+    environment:
+      - EBOOK_AB_STATE_DIR=/tmp/ebook_ab_breaker_state
+      - EBOOK_AB_CONFIG=/app/configs/ebook_ab_config.json
+    restart: unless-stopped

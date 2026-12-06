@@ -1,0 +1,4273 @@
+{
+  "layer_id": "shelf_home_rec_v1",
+  "total_slots": 10000,
+  "hash_salt": "publib_shelf_2026_v1",
+  "experiments": [
+    {
+      "experiment_id": "exp_cf_rerank",
+      "layer_id": "shelf_home_rec_v1",
+      "traffic_ratio": 0.3333,
+      "description": "公共图书馆首页协同过滤重排书单推荐",
+      "variants": [
+        {
+          "variant_id": "control_base",
+          "weight": 0.5,
+          "is_control": true
+        },
+        {
+          "variant_id": "cf_v2_rerank",
+          "weight": 0.5,
+          "is_control": false
+        }
+      ]
+    },
+    {
+      "experiment_id": "exp_genre_diversity",
+      "layer_id": "shelf_home_rec_v1",
+      "traffic_ratio": 0.3333,
+      "description": "文学与社科跨类目书单多样性重排",
+      "variants": [
+        {
+          "variant_id": "control_base",
+          "weight": 0.5,
+          "is_control": true
+        },
+        {
+          "variant_id": "mmr_diverse_top10",
+          "weight": 0.5,
+          "is_control": false
+        }
+      ]
+    },
+    {
+      "experiment_id": "exp_new_author_boost",
+      "layer_id": "shelf_home_rec_v1",
+      "traffic_ratio": 0.3334,
+      "description": "新锐作者馆藏电子书冷启动加权",
+      "variants": [
+        {
+          "variant_id": "control_base",
+          "weight": 0.5,
+          "is_control": true
+        },
+        {
+          "variant_id": "fresh_author_prior",
+          "weight": 0.5,
+          "is_control": false
+        }
+      ]
+    }
+  ],
+  "targeting_rules": [
+    {
+      "rule_id": "rule_std_youth",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "young_reader",
+      "experiment_id": "exp_genre_diversity",
+      "priority_score": 50,
+      "rule_type": "standard_ab",
+      "action": "force_variant",
+      "target_variant_id": "mmr_diverse_top10"
+    },
+    {
+      "rule_id": "rule_curation_youth",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "young_reader",
+      "experiment_id": "exp_new_author_boost",
+      "priority_score": 90,
+      "rule_type": "curation_whitelist",
+      "action": "force_variant",
+      "target_variant_id": "fresh_author_prior"
+    }
+  ],
+  "borrow_outcomes": [
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0000",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733400000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733140800,
+          "chapter_completion_rate": 0.7352
+        },
+        {
+          "event_ts": 1733227200,
+          "chapter_completion_rate": 0.7035
+        },
+        {
+          "event_ts": 1733313600,
+          "chapter_completion_rate": 0.7442
+        },
+        {
+          "event_ts": 1733403600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0001",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733400600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733141400,
+          "chapter_completion_rate": 0.5197
+        },
+        {
+          "event_ts": 1733227800,
+          "chapter_completion_rate": 0.6014
+        },
+        {
+          "event_ts": 1733314200,
+          "chapter_completion_rate": 0.5692
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0002",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733401200,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733142000,
+          "chapter_completion_rate": 0.5875
+        },
+        {
+          "event_ts": 1733228400,
+          "chapter_completion_rate": 0.5335
+        },
+        {
+          "event_ts": 1733314800,
+          "chapter_completion_rate": 0.5016
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0003",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733401800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733142600,
+          "chapter_completion_rate": 0.609
+        },
+        {
+          "event_ts": 1733229000,
+          "chapter_completion_rate": 0.5969
+        },
+        {
+          "event_ts": 1733315400,
+          "chapter_completion_rate": 0.51
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0004",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733402400,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733143200,
+          "chapter_completion_rate": 0.7994
+        },
+        {
+          "event_ts": 1733229600,
+          "chapter_completion_rate": 0.9255
+        },
+        {
+          "event_ts": 1733316000,
+          "chapter_completion_rate": 0.8798
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0005",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733403000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733143800,
+          "chapter_completion_rate": 0.9184
+        },
+        {
+          "event_ts": 1733230200,
+          "chapter_completion_rate": 0.8729
+        },
+        {
+          "event_ts": 1733316600,
+          "chapter_completion_rate": 0.9489
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0006",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733403600,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733144400,
+          "chapter_completion_rate": 0.4134
+        },
+        {
+          "event_ts": 1733230800,
+          "chapter_completion_rate": 0.4105
+        },
+        {
+          "event_ts": 1733317200,
+          "chapter_completion_rate": 0.3019
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0007",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733404200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733145000,
+          "chapter_completion_rate": 0.5498
+        },
+        {
+          "event_ts": 1733231400,
+          "chapter_completion_rate": 0.5976
+        },
+        {
+          "event_ts": 1733317800,
+          "chapter_completion_rate": 0.5841
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0008",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733404800,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733145600,
+          "chapter_completion_rate": 0.439
+        },
+        {
+          "event_ts": 1733232000,
+          "chapter_completion_rate": 0.4192
+        },
+        {
+          "event_ts": 1733318400,
+          "chapter_completion_rate": 0.473
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0009",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733405400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733146200,
+          "chapter_completion_rate": 0.7743
+        },
+        {
+          "event_ts": 1733232600,
+          "chapter_completion_rate": 0.8073
+        },
+        {
+          "event_ts": 1733319000,
+          "chapter_completion_rate": 0.7751
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0010",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733406000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733146800,
+          "chapter_completion_rate": 0.7464
+        },
+        {
+          "event_ts": 1733233200,
+          "chapter_completion_rate": 0.7218
+        },
+        {
+          "event_ts": 1733319600,
+          "chapter_completion_rate": 0.7702
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0011",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733406600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733147400,
+          "chapter_completion_rate": 0.7061
+        },
+        {
+          "event_ts": 1733233800,
+          "chapter_completion_rate": 0.7154
+        },
+        {
+          "event_ts": 1733320200,
+          "chapter_completion_rate": 0.6884
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0012",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733407200,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733148000,
+          "chapter_completion_rate": 0.8609
+        },
+        {
+          "event_ts": 1733234400,
+          "chapter_completion_rate": 0.7951
+        },
+        {
+          "event_ts": 1733320800,
+          "chapter_completion_rate": 0.7593
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0013",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733407800,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733148600,
+          "chapter_completion_rate": 0.6716
+        },
+        {
+          "event_ts": 1733235000,
+          "chapter_completion_rate": 0.7038
+        },
+        {
+          "event_ts": 1733321400,
+          "chapter_completion_rate": 0.6538
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0014",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733408400,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733149200,
+          "chapter_completion_rate": 0.717
+        },
+        {
+          "event_ts": 1733235600,
+          "chapter_completion_rate": 0.8265
+        },
+        {
+          "event_ts": 1733322000,
+          "chapter_completion_rate": 0.7832
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0015",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733409000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733149800,
+          "chapter_completion_rate": 0.8572
+        },
+        {
+          "event_ts": 1733236200,
+          "chapter_completion_rate": 0.8702
+        },
+        {
+          "event_ts": 1733322600,
+          "chapter_completion_rate": 0.8064
+        },
+        {
+          "event_ts": 1733412600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0016",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733409600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733150400,
+          "chapter_completion_rate": 0.6672
+        },
+        {
+          "event_ts": 1733236800,
+          "chapter_completion_rate": 0.6522
+        },
+        {
+          "event_ts": 1733323200,
+          "chapter_completion_rate": 0.6093
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0017",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733410200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733151000,
+          "chapter_completion_rate": 0.5045
+        },
+        {
+          "event_ts": 1733237400,
+          "chapter_completion_rate": 0.3964
+        },
+        {
+          "event_ts": 1733323800,
+          "chapter_completion_rate": 0.4798
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0018",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733410800,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733151600,
+          "chapter_completion_rate": 0.419
+        },
+        {
+          "event_ts": 1733238000,
+          "chapter_completion_rate": 0.5579
+        },
+        {
+          "event_ts": 1733324400,
+          "chapter_completion_rate": 0.5621
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0019",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733411400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733152200,
+          "chapter_completion_rate": 0.9568
+        },
+        {
+          "event_ts": 1733238600,
+          "chapter_completion_rate": 0.9156
+        },
+        {
+          "event_ts": 1733325000,
+          "chapter_completion_rate": 0.8319
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0020",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733412000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733152800,
+          "chapter_completion_rate": 0.5033
+        },
+        {
+          "event_ts": 1733239200,
+          "chapter_completion_rate": 0.3831
+        },
+        {
+          "event_ts": 1733325600,
+          "chapter_completion_rate": 0.4684
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0021",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733412600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733153400,
+          "chapter_completion_rate": 0.379
+        },
+        {
+          "event_ts": 1733239800,
+          "chapter_completion_rate": 0.3347
+        },
+        {
+          "event_ts": 1733326200,
+          "chapter_completion_rate": 0.33
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0022",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733413200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733154000,
+          "chapter_completion_rate": 0.3856
+        },
+        {
+          "event_ts": 1733240400,
+          "chapter_completion_rate": 0.3821
+        },
+        {
+          "event_ts": 1733326800,
+          "chapter_completion_rate": 0.3667
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0023",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733413800,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733154600,
+          "chapter_completion_rate": 0.3856
+        },
+        {
+          "event_ts": 1733241000,
+          "chapter_completion_rate": 0.4558
+        },
+        {
+          "event_ts": 1733327400,
+          "chapter_completion_rate": 0.3397
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0024",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733414400,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733155200,
+          "chapter_completion_rate": 0.4174
+        },
+        {
+          "event_ts": 1733241600,
+          "chapter_completion_rate": 0.552
+        },
+        {
+          "event_ts": 1733328000,
+          "chapter_completion_rate": 0.5075
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0025",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733415000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733155800,
+          "chapter_completion_rate": 0.9052
+        },
+        {
+          "event_ts": 1733242200,
+          "chapter_completion_rate": 0.8824
+        },
+        {
+          "event_ts": 1733328600,
+          "chapter_completion_rate": 0.8073
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0026",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733415600,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733156400,
+          "chapter_completion_rate": 0.6925
+        },
+        {
+          "event_ts": 1733242800,
+          "chapter_completion_rate": 0.7618
+        },
+        {
+          "event_ts": 1733329200,
+          "chapter_completion_rate": 0.6947
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0027",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733416200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733157000,
+          "chapter_completion_rate": 0.5003
+        },
+        {
+          "event_ts": 1733243400,
+          "chapter_completion_rate": 0.4726
+        },
+        {
+          "event_ts": 1733329800,
+          "chapter_completion_rate": 0.5366
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0028",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733416800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733157600,
+          "chapter_completion_rate": 0.8737
+        },
+        {
+          "event_ts": 1733244000,
+          "chapter_completion_rate": 0.8188
+        },
+        {
+          "event_ts": 1733330400,
+          "chapter_completion_rate": 0.8588
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0029",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733417400,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733158200,
+          "chapter_completion_rate": 0.4633
+        },
+        {
+          "event_ts": 1733244600,
+          "chapter_completion_rate": 0.5425
+        },
+        {
+          "event_ts": 1733331000,
+          "chapter_completion_rate": 0.5796
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0030",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733418000,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733158800,
+          "chapter_completion_rate": 0.9083
+        },
+        {
+          "event_ts": 1733245200,
+          "chapter_completion_rate": 0.8637
+        },
+        {
+          "event_ts": 1733331600,
+          "chapter_completion_rate": 0.8088
+        },
+        {
+          "event_ts": 1733421600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0031",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733418600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733159400,
+          "chapter_completion_rate": 0.4543
+        },
+        {
+          "event_ts": 1733245800,
+          "chapter_completion_rate": 0.3656
+        },
+        {
+          "event_ts": 1733332200,
+          "chapter_completion_rate": 0.3918
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0032",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733419200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733160000,
+          "chapter_completion_rate": 0.684
+        },
+        {
+          "event_ts": 1733246400,
+          "chapter_completion_rate": 0.6683
+        },
+        {
+          "event_ts": 1733332800,
+          "chapter_completion_rate": 0.6956
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0033",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733419800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733160600,
+          "chapter_completion_rate": 0.7398
+        },
+        {
+          "event_ts": 1733247000,
+          "chapter_completion_rate": 0.6977
+        },
+        {
+          "event_ts": 1733333400,
+          "chapter_completion_rate": 0.7656
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0034",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733420400,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733161200,
+          "chapter_completion_rate": 0.5733
+        },
+        {
+          "event_ts": 1733247600,
+          "chapter_completion_rate": 0.6591
+        },
+        {
+          "event_ts": 1733334000,
+          "chapter_completion_rate": 0.624
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0035",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733421000,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733161800,
+          "chapter_completion_rate": 0.5023
+        },
+        {
+          "event_ts": 1733248200,
+          "chapter_completion_rate": 0.582
+        },
+        {
+          "event_ts": 1733334600,
+          "chapter_completion_rate": 0.5974
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0036",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733421600,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733162400,
+          "chapter_completion_rate": 0.729
+        },
+        {
+          "event_ts": 1733248800,
+          "chapter_completion_rate": 0.742
+        },
+        {
+          "event_ts": 1733335200,
+          "chapter_completion_rate": 0.8202
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0037",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733422200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733163000,
+          "chapter_completion_rate": 0.8452
+        },
+        {
+          "event_ts": 1733249400,
+          "chapter_completion_rate": 0.7849
+        },
+        {
+          "event_ts": 1733335800,
+          "chapter_completion_rate": 0.7939
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0038",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733422800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733163600,
+          "chapter_completion_rate": 0.2843
+        },
+        {
+          "event_ts": 1733250000,
+          "chapter_completion_rate": 0.3312
+        },
+        {
+          "event_ts": 1733336400,
+          "chapter_completion_rate": 0.4059
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0039",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733423400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733164200,
+          "chapter_completion_rate": 0.4525
+        },
+        {
+          "event_ts": 1733250600,
+          "chapter_completion_rate": 0.4003
+        },
+        {
+          "event_ts": 1733337000,
+          "chapter_completion_rate": 0.3902
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0040",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733424000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733164800,
+          "chapter_completion_rate": 0.4333
+        },
+        {
+          "event_ts": 1733251200,
+          "chapter_completion_rate": 0.3762
+        },
+        {
+          "event_ts": 1733337600,
+          "chapter_completion_rate": 0.4396
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0041",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733424600,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733165400,
+          "chapter_completion_rate": 0.4056
+        },
+        {
+          "event_ts": 1733251800,
+          "chapter_completion_rate": 0.4775
+        },
+        {
+          "event_ts": 1733338200,
+          "chapter_completion_rate": 0.426
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0042",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733425200,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733166000,
+          "chapter_completion_rate": 0.6857
+        },
+        {
+          "event_ts": 1733252400,
+          "chapter_completion_rate": 0.7089
+        },
+        {
+          "event_ts": 1733338800,
+          "chapter_completion_rate": 0.6461
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0043",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733425800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733166600,
+          "chapter_completion_rate": 0.4997
+        },
+        {
+          "event_ts": 1733253000,
+          "chapter_completion_rate": 0.5584
+        },
+        {
+          "event_ts": 1733339400,
+          "chapter_completion_rate": 0.4946
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0044",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733426400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733167200,
+          "chapter_completion_rate": 0.5338
+        },
+        {
+          "event_ts": 1733253600,
+          "chapter_completion_rate": 0.5568
+        },
+        {
+          "event_ts": 1733340000,
+          "chapter_completion_rate": 0.5968
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0045",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733427000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733167800,
+          "chapter_completion_rate": 0.8299
+        },
+        {
+          "event_ts": 1733254200,
+          "chapter_completion_rate": 0.8105
+        },
+        {
+          "event_ts": 1733340600,
+          "chapter_completion_rate": 0.7924
+        },
+        {
+          "event_ts": 1733430600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0046",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733427600,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733168400,
+          "chapter_completion_rate": 0.6579
+        },
+        {
+          "event_ts": 1733254800,
+          "chapter_completion_rate": 0.6382
+        },
+        {
+          "event_ts": 1733341200,
+          "chapter_completion_rate": 0.7471
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0047",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733428200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733169000,
+          "chapter_completion_rate": 0.9741
+        },
+        {
+          "event_ts": 1733255400,
+          "chapter_completion_rate": 0.9748
+        },
+        {
+          "event_ts": 1733341800,
+          "chapter_completion_rate": 0.9562
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0048",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733428800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733169600,
+          "chapter_completion_rate": 0.5432
+        },
+        {
+          "event_ts": 1733256000,
+          "chapter_completion_rate": 0.5995
+        },
+        {
+          "event_ts": 1733342400,
+          "chapter_completion_rate": 0.5279
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0049",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733429400,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733170200,
+          "chapter_completion_rate": 0.9028
+        },
+        {
+          "event_ts": 1733256600,
+          "chapter_completion_rate": 0.901
+        },
+        {
+          "event_ts": 1733343000,
+          "chapter_completion_rate": 0.7804
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0050",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733430000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733170800,
+          "chapter_completion_rate": 0.8052
+        },
+        {
+          "event_ts": 1733257200,
+          "chapter_completion_rate": 0.7875
+        },
+        {
+          "event_ts": 1733343600,
+          "chapter_completion_rate": 0.7218
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0051",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733430600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733171400,
+          "chapter_completion_rate": 0.4327
+        },
+        {
+          "event_ts": 1733257800,
+          "chapter_completion_rate": 0.4083
+        },
+        {
+          "event_ts": 1733344200,
+          "chapter_completion_rate": 0.3756
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0052",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733431200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733172000,
+          "chapter_completion_rate": 0.374
+        },
+        {
+          "event_ts": 1733258400,
+          "chapter_completion_rate": 0.4096
+        },
+        {
+          "event_ts": 1733344800,
+          "chapter_completion_rate": 0.4001
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0053",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733431800,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733172600,
+          "chapter_completion_rate": 0.355
+        },
+        {
+          "event_ts": 1733259000,
+          "chapter_completion_rate": 0.3721
+        },
+        {
+          "event_ts": 1733345400,
+          "chapter_completion_rate": 0.4975
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0054",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733432400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733173200,
+          "chapter_completion_rate": 0.5818
+        },
+        {
+          "event_ts": 1733259600,
+          "chapter_completion_rate": 0.6687
+        },
+        {
+          "event_ts": 1733346000,
+          "chapter_completion_rate": 0.5711
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0055",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733433000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733173800,
+          "chapter_completion_rate": 0.7107
+        },
+        {
+          "event_ts": 1733260200,
+          "chapter_completion_rate": 0.7068
+        },
+        {
+          "event_ts": 1733346600,
+          "chapter_completion_rate": 0.5957
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0056",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733433600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733174400,
+          "chapter_completion_rate": 0.7451
+        },
+        {
+          "event_ts": 1733260800,
+          "chapter_completion_rate": 0.7379
+        },
+        {
+          "event_ts": 1733347200,
+          "chapter_completion_rate": 0.802
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0057",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733434200,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733175000,
+          "chapter_completion_rate": 0.7041
+        },
+        {
+          "event_ts": 1733261400,
+          "chapter_completion_rate": 0.71
+        },
+        {
+          "event_ts": 1733347800,
+          "chapter_completion_rate": 0.5713
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0058",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733434800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733175600,
+          "chapter_completion_rate": 0.552
+        },
+        {
+          "event_ts": 1733262000,
+          "chapter_completion_rate": 0.5622
+        },
+        {
+          "event_ts": 1733348400,
+          "chapter_completion_rate": 0.5912
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_cf_rerank_0059",
+      "experiment_id": "exp_cf_rerank",
+      "variant_id": "cf_v2_rerank",
+      "is_control": false,
+      "exposure_ts": 1733435400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733176200,
+          "chapter_completion_rate": 0.7616
+        },
+        {
+          "event_ts": 1733262600,
+          "chapter_completion_rate": 0.6965
+        },
+        {
+          "event_ts": 1733349000,
+          "chapter_completion_rate": 0.7569
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0000",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733400000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733140800,
+          "chapter_completion_rate": 0.4659
+        },
+        {
+          "event_ts": 1733227200,
+          "chapter_completion_rate": 0.418
+        },
+        {
+          "event_ts": 1733313600,
+          "chapter_completion_rate": 0.4748
+        },
+        {
+          "event_ts": 1733403600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0001",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733400600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733141400,
+          "chapter_completion_rate": 0.7998
+        },
+        {
+          "event_ts": 1733227800,
+          "chapter_completion_rate": 0.8999
+        },
+        {
+          "event_ts": 1733314200,
+          "chapter_completion_rate": 0.8065
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0002",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733401200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733142000,
+          "chapter_completion_rate": 0.4127
+        },
+        {
+          "event_ts": 1733228400,
+          "chapter_completion_rate": 0.4878
+        },
+        {
+          "event_ts": 1733314800,
+          "chapter_completion_rate": 0.5202
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0003",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733401800,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733142600,
+          "chapter_completion_rate": 0.6679
+        },
+        {
+          "event_ts": 1733229000,
+          "chapter_completion_rate": 0.7377
+        },
+        {
+          "event_ts": 1733315400,
+          "chapter_completion_rate": 0.7129
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0004",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733402400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733143200,
+          "chapter_completion_rate": 0.4501
+        },
+        {
+          "event_ts": 1733229600,
+          "chapter_completion_rate": 0.3945
+        },
+        {
+          "event_ts": 1733316000,
+          "chapter_completion_rate": 0.504
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0005",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733403000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733143800,
+          "chapter_completion_rate": 0.3659
+        },
+        {
+          "event_ts": 1733230200,
+          "chapter_completion_rate": 0.4991
+        },
+        {
+          "event_ts": 1733316600,
+          "chapter_completion_rate": 0.4168
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0006",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733403600,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733144400,
+          "chapter_completion_rate": 0.4909
+        },
+        {
+          "event_ts": 1733230800,
+          "chapter_completion_rate": 0.5081
+        },
+        {
+          "event_ts": 1733317200,
+          "chapter_completion_rate": 0.4948
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0007",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733404200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733145000,
+          "chapter_completion_rate": 0.9108
+        },
+        {
+          "event_ts": 1733231400,
+          "chapter_completion_rate": 0.8124
+        },
+        {
+          "event_ts": 1733317800,
+          "chapter_completion_rate": 0.8252
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0008",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733404800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733145600,
+          "chapter_completion_rate": 0.7127
+        },
+        {
+          "event_ts": 1733232000,
+          "chapter_completion_rate": 0.6852
+        },
+        {
+          "event_ts": 1733318400,
+          "chapter_completion_rate": 0.6062
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0009",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733405400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733146200,
+          "chapter_completion_rate": 0.816
+        },
+        {
+          "event_ts": 1733232600,
+          "chapter_completion_rate": 0.6869
+        },
+        {
+          "event_ts": 1733319000,
+          "chapter_completion_rate": 0.7403
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0010",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733406000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733146800,
+          "chapter_completion_rate": 0.4026
+        },
+        {
+          "event_ts": 1733233200,
+          "chapter_completion_rate": 0.4475
+        },
+        {
+          "event_ts": 1733319600,
+          "chapter_completion_rate": 0.4278
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0011",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733406600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733147400,
+          "chapter_completion_rate": 0.4764
+        },
+        {
+          "event_ts": 1733233800,
+          "chapter_completion_rate": 0.3269
+        },
+        {
+          "event_ts": 1733320200,
+          "chapter_completion_rate": 0.3313
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0012",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733407200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733148000,
+          "chapter_completion_rate": 0.6824
+        },
+        {
+          "event_ts": 1733234400,
+          "chapter_completion_rate": 0.7165
+        },
+        {
+          "event_ts": 1733320800,
+          "chapter_completion_rate": 0.6803
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0013",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733407800,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733148600,
+          "chapter_completion_rate": 0.489
+        },
+        {
+          "event_ts": 1733235000,
+          "chapter_completion_rate": 0.3753
+        },
+        {
+          "event_ts": 1733321400,
+          "chapter_completion_rate": 0.4048
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0014",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733408400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733149200,
+          "chapter_completion_rate": 0.3498
+        },
+        {
+          "event_ts": 1733235600,
+          "chapter_completion_rate": 0.3
+        },
+        {
+          "event_ts": 1733322000,
+          "chapter_completion_rate": 0.4077
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0015",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733409000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733149800,
+          "chapter_completion_rate": 0.4541
+        },
+        {
+          "event_ts": 1733236200,
+          "chapter_completion_rate": 0.4282
+        },
+        {
+          "event_ts": 1733322600,
+          "chapter_completion_rate": 0.4533
+        },
+        {
+          "event_ts": 1733412600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0016",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733409600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733150400,
+          "chapter_completion_rate": 0.6747
+        },
+        {
+          "event_ts": 1733236800,
+          "chapter_completion_rate": 0.7393
+        },
+        {
+          "event_ts": 1733323200,
+          "chapter_completion_rate": 0.6867
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0017",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733410200,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733151000,
+          "chapter_completion_rate": 0.4261
+        },
+        {
+          "event_ts": 1733237400,
+          "chapter_completion_rate": 0.3498
+        },
+        {
+          "event_ts": 1733323800,
+          "chapter_completion_rate": 0.4146
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0018",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733410800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733151600,
+          "chapter_completion_rate": 0.7166
+        },
+        {
+          "event_ts": 1733238000,
+          "chapter_completion_rate": 0.7311
+        },
+        {
+          "event_ts": 1733324400,
+          "chapter_completion_rate": 0.7427
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0019",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733411400,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733152200,
+          "chapter_completion_rate": 0.4715
+        },
+        {
+          "event_ts": 1733238600,
+          "chapter_completion_rate": 0.4878
+        },
+        {
+          "event_ts": 1733325000,
+          "chapter_completion_rate": 0.5203
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0020",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733412000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733152800,
+          "chapter_completion_rate": 0.6545
+        },
+        {
+          "event_ts": 1733239200,
+          "chapter_completion_rate": 0.6094
+        },
+        {
+          "event_ts": 1733325600,
+          "chapter_completion_rate": 0.6796
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0021",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733412600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733153400,
+          "chapter_completion_rate": 0.5394
+        },
+        {
+          "event_ts": 1733239800,
+          "chapter_completion_rate": 0.6379
+        },
+        {
+          "event_ts": 1733326200,
+          "chapter_completion_rate": 0.5913
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0022",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733413200,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733154000,
+          "chapter_completion_rate": 0.4395
+        },
+        {
+          "event_ts": 1733240400,
+          "chapter_completion_rate": 0.4321
+        },
+        {
+          "event_ts": 1733326800,
+          "chapter_completion_rate": 0.3403
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0023",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733413800,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733154600,
+          "chapter_completion_rate": 0.612
+        },
+        {
+          "event_ts": 1733241000,
+          "chapter_completion_rate": 0.5906
+        },
+        {
+          "event_ts": 1733327400,
+          "chapter_completion_rate": 0.5104
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0024",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733414400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733155200,
+          "chapter_completion_rate": 0.8678
+        },
+        {
+          "event_ts": 1733241600,
+          "chapter_completion_rate": 0.728
+        },
+        {
+          "event_ts": 1733328000,
+          "chapter_completion_rate": 0.7641
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0025",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733415000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733155800,
+          "chapter_completion_rate": 0.8629
+        },
+        {
+          "event_ts": 1733242200,
+          "chapter_completion_rate": 0.967
+        },
+        {
+          "event_ts": 1733328600,
+          "chapter_completion_rate": 0.93
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0026",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733415600,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733156400,
+          "chapter_completion_rate": 0.7998
+        },
+        {
+          "event_ts": 1733242800,
+          "chapter_completion_rate": 0.7586
+        },
+        {
+          "event_ts": 1733329200,
+          "chapter_completion_rate": 0.7535
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0027",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733416200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733157000,
+          "chapter_completion_rate": 0.6166
+        },
+        {
+          "event_ts": 1733243400,
+          "chapter_completion_rate": 0.6939
+        },
+        {
+          "event_ts": 1733329800,
+          "chapter_completion_rate": 0.6568
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0028",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733416800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733157600,
+          "chapter_completion_rate": 0.436
+        },
+        {
+          "event_ts": 1733244000,
+          "chapter_completion_rate": 0.3718
+        },
+        {
+          "event_ts": 1733330400,
+          "chapter_completion_rate": 0.3652
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0029",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733417400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733158200,
+          "chapter_completion_rate": 0.602
+        },
+        {
+          "event_ts": 1733244600,
+          "chapter_completion_rate": 0.6337
+        },
+        {
+          "event_ts": 1733331000,
+          "chapter_completion_rate": 0.6287
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0030",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733418000,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733158800,
+          "chapter_completion_rate": 0.7265
+        },
+        {
+          "event_ts": 1733245200,
+          "chapter_completion_rate": 0.7642
+        },
+        {
+          "event_ts": 1733331600,
+          "chapter_completion_rate": 0.8525
+        },
+        {
+          "event_ts": 1733421600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0031",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733418600,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733159400,
+          "chapter_completion_rate": 0.7386
+        },
+        {
+          "event_ts": 1733245800,
+          "chapter_completion_rate": 0.7909
+        },
+        {
+          "event_ts": 1733332200,
+          "chapter_completion_rate": 0.6531
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0032",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733419200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733160000,
+          "chapter_completion_rate": 0.5293
+        },
+        {
+          "event_ts": 1733246400,
+          "chapter_completion_rate": 0.4976
+        },
+        {
+          "event_ts": 1733332800,
+          "chapter_completion_rate": 0.5864
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0033",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733419800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733160600,
+          "chapter_completion_rate": 0.4242
+        },
+        {
+          "event_ts": 1733247000,
+          "chapter_completion_rate": 0.4019
+        },
+        {
+          "event_ts": 1733333400,
+          "chapter_completion_rate": 0.5
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0034",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733420400,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733161200,
+          "chapter_completion_rate": 0.7952
+        },
+        {
+          "event_ts": 1733247600,
+          "chapter_completion_rate": 0.8392
+        },
+        {
+          "event_ts": 1733334000,
+          "chapter_completion_rate": 0.7881
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0035",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733421000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733161800,
+          "chapter_completion_rate": 0.4203
+        },
+        {
+          "event_ts": 1733248200,
+          "chapter_completion_rate": 0.3394
+        },
+        {
+          "event_ts": 1733334600,
+          "chapter_completion_rate": 0.4728
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0036",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733421600,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733162400,
+          "chapter_completion_rate": 0.4741
+        },
+        {
+          "event_ts": 1733248800,
+          "chapter_completion_rate": 0.3813
+        },
+        {
+          "event_ts": 1733335200,
+          "chapter_completion_rate": 0.469
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0037",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733422200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733163000,
+          "chapter_completion_rate": 0.8277
+        },
+        {
+          "event_ts": 1733249400,
+          "chapter_completion_rate": 0.8328
+        },
+        {
+          "event_ts": 1733335800,
+          "chapter_completion_rate": 0.8316
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0038",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733422800,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733163600,
+          "chapter_completion_rate": 0.6729
+        },
+        {
+          "event_ts": 1733250000,
+          "chapter_completion_rate": 0.6902
+        },
+        {
+          "event_ts": 1733336400,
+          "chapter_completion_rate": 0.6648
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0039",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733423400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733164200,
+          "chapter_completion_rate": 0.4244
+        },
+        {
+          "event_ts": 1733250600,
+          "chapter_completion_rate": 0.4301
+        },
+        {
+          "event_ts": 1733337000,
+          "chapter_completion_rate": 0.3987
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0040",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733424000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733164800,
+          "chapter_completion_rate": 0.4382
+        },
+        {
+          "event_ts": 1733251200,
+          "chapter_completion_rate": 0.4592
+        },
+        {
+          "event_ts": 1733337600,
+          "chapter_completion_rate": 0.3099
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0041",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733424600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733165400,
+          "chapter_completion_rate": 0.3401
+        },
+        {
+          "event_ts": 1733251800,
+          "chapter_completion_rate": 0.3147
+        },
+        {
+          "event_ts": 1733338200,
+          "chapter_completion_rate": 0.425
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0042",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733425200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733166000,
+          "chapter_completion_rate": 0.8581
+        },
+        {
+          "event_ts": 1733252400,
+          "chapter_completion_rate": 0.8266
+        },
+        {
+          "event_ts": 1733338800,
+          "chapter_completion_rate": 0.8825
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0043",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733425800,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733166600,
+          "chapter_completion_rate": 0.5671
+        },
+        {
+          "event_ts": 1733253000,
+          "chapter_completion_rate": 0.6288
+        },
+        {
+          "event_ts": 1733339400,
+          "chapter_completion_rate": 0.6804
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0044",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733426400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733167200,
+          "chapter_completion_rate": 0.8154
+        },
+        {
+          "event_ts": 1733253600,
+          "chapter_completion_rate": 0.7311
+        },
+        {
+          "event_ts": 1733340000,
+          "chapter_completion_rate": 0.7812
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0045",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733427000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733167800,
+          "chapter_completion_rate": 0.4846
+        },
+        {
+          "event_ts": 1733254200,
+          "chapter_completion_rate": 0.4419
+        },
+        {
+          "event_ts": 1733340600,
+          "chapter_completion_rate": 0.3642
+        },
+        {
+          "event_ts": 1733430600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0046",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733427600,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733168400,
+          "chapter_completion_rate": 0.7856
+        },
+        {
+          "event_ts": 1733254800,
+          "chapter_completion_rate": 0.8155
+        },
+        {
+          "event_ts": 1733341200,
+          "chapter_completion_rate": 0.7521
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0047",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733428200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733169000,
+          "chapter_completion_rate": 0.6873
+        },
+        {
+          "event_ts": 1733255400,
+          "chapter_completion_rate": 0.7641
+        },
+        {
+          "event_ts": 1733341800,
+          "chapter_completion_rate": 0.7008
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0048",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733428800,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733169600,
+          "chapter_completion_rate": 0.5138
+        },
+        {
+          "event_ts": 1733256000,
+          "chapter_completion_rate": 0.6242
+        },
+        {
+          "event_ts": 1733342400,
+          "chapter_completion_rate": 0.5889
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0049",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733429400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733170200,
+          "chapter_completion_rate": 0.5018
+        },
+        {
+          "event_ts": 1733256600,
+          "chapter_completion_rate": 0.6463
+        },
+        {
+          "event_ts": 1733343000,
+          "chapter_completion_rate": 0.5923
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0050",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733430000,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733170800,
+          "chapter_completion_rate": 0.2866
+        },
+        {
+          "event_ts": 1733257200,
+          "chapter_completion_rate": 0.2983
+        },
+        {
+          "event_ts": 1733343600,
+          "chapter_completion_rate": 0.3163
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0051",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733430600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733171400,
+          "chapter_completion_rate": 0.7054
+        },
+        {
+          "event_ts": 1733257800,
+          "chapter_completion_rate": 0.6981
+        },
+        {
+          "event_ts": 1733344200,
+          "chapter_completion_rate": 0.5864
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0052",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733431200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733172000,
+          "chapter_completion_rate": 0.9246
+        },
+        {
+          "event_ts": 1733258400,
+          "chapter_completion_rate": 0.9224
+        },
+        {
+          "event_ts": 1733344800,
+          "chapter_completion_rate": 0.8443
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0053",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733431800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733172600,
+          "chapter_completion_rate": 0.7771
+        },
+        {
+          "event_ts": 1733259000,
+          "chapter_completion_rate": 0.7396
+        },
+        {
+          "event_ts": 1733345400,
+          "chapter_completion_rate": 0.689
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0054",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733432400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733173200,
+          "chapter_completion_rate": 0.6636
+        },
+        {
+          "event_ts": 1733259600,
+          "chapter_completion_rate": 0.6643
+        },
+        {
+          "event_ts": 1733346000,
+          "chapter_completion_rate": 0.7336
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0055",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733433000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733173800,
+          "chapter_completion_rate": 0.9189
+        },
+        {
+          "event_ts": 1733260200,
+          "chapter_completion_rate": 0.8341
+        },
+        {
+          "event_ts": 1733346600,
+          "chapter_completion_rate": 0.7761
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0056",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733433600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733174400,
+          "chapter_completion_rate": 0.4155
+        },
+        {
+          "event_ts": 1733260800,
+          "chapter_completion_rate": 0.5328
+        },
+        {
+          "event_ts": 1733347200,
+          "chapter_completion_rate": 0.4509
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0057",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733434200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733175000,
+          "chapter_completion_rate": 0.8077
+        },
+        {
+          "event_ts": 1733261400,
+          "chapter_completion_rate": 0.8242
+        },
+        {
+          "event_ts": 1733347800,
+          "chapter_completion_rate": 0.7766
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0058",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733434800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733175600,
+          "chapter_completion_rate": 0.5151
+        },
+        {
+          "event_ts": 1733262000,
+          "chapter_completion_rate": 0.5193
+        },
+        {
+          "event_ts": 1733348400,
+          "chapter_completion_rate": 0.395
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_genre_diversity_0059",
+      "experiment_id": "exp_genre_diversity",
+      "variant_id": "mmr_diverse_top10",
+      "is_control": false,
+      "exposure_ts": 1733435400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733176200,
+          "chapter_completion_rate": 0.8459
+        },
+        {
+          "event_ts": 1733262600,
+          "chapter_completion_rate": 0.9222
+        },
+        {
+          "event_ts": 1733349000,
+          "chapter_completion_rate": 0.9038
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0000",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733400000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733140800,
+          "chapter_completion_rate": 0.7608
+        },
+        {
+          "event_ts": 1733227200,
+          "chapter_completion_rate": 0.6518
+        },
+        {
+          "event_ts": 1733313600,
+          "chapter_completion_rate": 0.7748
+        },
+        {
+          "event_ts": 1733403600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0001",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733400600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733141400,
+          "chapter_completion_rate": 0.9285
+        },
+        {
+          "event_ts": 1733227800,
+          "chapter_completion_rate": 0.873
+        },
+        {
+          "event_ts": 1733314200,
+          "chapter_completion_rate": 0.8009
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0002",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733401200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733142000,
+          "chapter_completion_rate": 0.416
+        },
+        {
+          "event_ts": 1733228400,
+          "chapter_completion_rate": 0.4081
+        },
+        {
+          "event_ts": 1733314800,
+          "chapter_completion_rate": 0.3207
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0003",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733401800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733142600,
+          "chapter_completion_rate": 0.7945
+        },
+        {
+          "event_ts": 1733229000,
+          "chapter_completion_rate": 0.7911
+        },
+        {
+          "event_ts": 1733315400,
+          "chapter_completion_rate": 0.882
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0004",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733402400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733143200,
+          "chapter_completion_rate": 0.4823
+        },
+        {
+          "event_ts": 1733229600,
+          "chapter_completion_rate": 0.6005
+        },
+        {
+          "event_ts": 1733316000,
+          "chapter_completion_rate": 0.4841
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0005",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733403000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733143800,
+          "chapter_completion_rate": 0.9083
+        },
+        {
+          "event_ts": 1733230200,
+          "chapter_completion_rate": 0.9212
+        },
+        {
+          "event_ts": 1733316600,
+          "chapter_completion_rate": 0.818
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0006",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733403600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733144400,
+          "chapter_completion_rate": 0.8104
+        },
+        {
+          "event_ts": 1733230800,
+          "chapter_completion_rate": 0.6896
+        },
+        {
+          "event_ts": 1733317200,
+          "chapter_completion_rate": 0.7307
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0007",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733404200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733145000,
+          "chapter_completion_rate": 0.7733
+        },
+        {
+          "event_ts": 1733231400,
+          "chapter_completion_rate": 0.7874
+        },
+        {
+          "event_ts": 1733317800,
+          "chapter_completion_rate": 0.7471
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0008",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733404800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733145600,
+          "chapter_completion_rate": 0.4127
+        },
+        {
+          "event_ts": 1733232000,
+          "chapter_completion_rate": 0.3663
+        },
+        {
+          "event_ts": 1733318400,
+          "chapter_completion_rate": 0.4329
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0009",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733405400,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733146200,
+          "chapter_completion_rate": 0.6523
+        },
+        {
+          "event_ts": 1733232600,
+          "chapter_completion_rate": 0.7095
+        },
+        {
+          "event_ts": 1733319000,
+          "chapter_completion_rate": 0.7781
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0010",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733406000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733146800,
+          "chapter_completion_rate": 0.4112
+        },
+        {
+          "event_ts": 1733233200,
+          "chapter_completion_rate": 0.4386
+        },
+        {
+          "event_ts": 1733319600,
+          "chapter_completion_rate": 0.4699
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0011",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733406600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733147400,
+          "chapter_completion_rate": 0.4286
+        },
+        {
+          "event_ts": 1733233800,
+          "chapter_completion_rate": 0.4963
+        },
+        {
+          "event_ts": 1733320200,
+          "chapter_completion_rate": 0.3525
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0012",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733407200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733148000,
+          "chapter_completion_rate": 0.9257
+        },
+        {
+          "event_ts": 1733234400,
+          "chapter_completion_rate": 0.8474
+        },
+        {
+          "event_ts": 1733320800,
+          "chapter_completion_rate": 0.9268
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0013",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733407800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733148600,
+          "chapter_completion_rate": 0.8849
+        },
+        {
+          "event_ts": 1733235000,
+          "chapter_completion_rate": 0.8879
+        },
+        {
+          "event_ts": 1733321400,
+          "chapter_completion_rate": 0.8674
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0014",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733408400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733149200,
+          "chapter_completion_rate": 0.4598
+        },
+        {
+          "event_ts": 1733235600,
+          "chapter_completion_rate": 0.3632
+        },
+        {
+          "event_ts": 1733322000,
+          "chapter_completion_rate": 0.355
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0015",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733409000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733149800,
+          "chapter_completion_rate": 0.9197
+        },
+        {
+          "event_ts": 1733236200,
+          "chapter_completion_rate": 0.8118
+        },
+        {
+          "event_ts": 1733322600,
+          "chapter_completion_rate": 0.9542
+        },
+        {
+          "event_ts": 1733412600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0016",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733409600,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733150400,
+          "chapter_completion_rate": 0.5556
+        },
+        {
+          "event_ts": 1733236800,
+          "chapter_completion_rate": 0.551
+        },
+        {
+          "event_ts": 1733323200,
+          "chapter_completion_rate": 0.5225
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0017",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733410200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733151000,
+          "chapter_completion_rate": 0.5079
+        },
+        {
+          "event_ts": 1733237400,
+          "chapter_completion_rate": 0.4724
+        },
+        {
+          "event_ts": 1733323800,
+          "chapter_completion_rate": 0.4636
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0018",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733410800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733151600,
+          "chapter_completion_rate": 0.8448
+        },
+        {
+          "event_ts": 1733238000,
+          "chapter_completion_rate": 0.7999
+        },
+        {
+          "event_ts": 1733324400,
+          "chapter_completion_rate": 0.8137
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0019",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733411400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733152200,
+          "chapter_completion_rate": 0.914
+        },
+        {
+          "event_ts": 1733238600,
+          "chapter_completion_rate": 0.9344
+        },
+        {
+          "event_ts": 1733325000,
+          "chapter_completion_rate": 0.9324
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0020",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733412000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733152800,
+          "chapter_completion_rate": 0.8514
+        },
+        {
+          "event_ts": 1733239200,
+          "chapter_completion_rate": 0.8727
+        },
+        {
+          "event_ts": 1733325600,
+          "chapter_completion_rate": 0.801
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0021",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733412600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733153400,
+          "chapter_completion_rate": 0.8594
+        },
+        {
+          "event_ts": 1733239800,
+          "chapter_completion_rate": 0.8163
+        },
+        {
+          "event_ts": 1733326200,
+          "chapter_completion_rate": 0.7827
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0022",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733413200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733154000,
+          "chapter_completion_rate": 0.7354
+        },
+        {
+          "event_ts": 1733240400,
+          "chapter_completion_rate": 0.7456
+        },
+        {
+          "event_ts": 1733326800,
+          "chapter_completion_rate": 0.6215
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0023",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733413800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733154600,
+          "chapter_completion_rate": 0.291
+        },
+        {
+          "event_ts": 1733241000,
+          "chapter_completion_rate": 0.3959
+        },
+        {
+          "event_ts": 1733327400,
+          "chapter_completion_rate": 0.2944
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0024",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733414400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733155200,
+          "chapter_completion_rate": 0.6941
+        },
+        {
+          "event_ts": 1733241600,
+          "chapter_completion_rate": 0.6696
+        },
+        {
+          "event_ts": 1733328000,
+          "chapter_completion_rate": 0.7176
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0025",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733415000,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733155800,
+          "chapter_completion_rate": 0.8366
+        },
+        {
+          "event_ts": 1733242200,
+          "chapter_completion_rate": 0.8308
+        },
+        {
+          "event_ts": 1733328600,
+          "chapter_completion_rate": 0.9058
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0026",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733415600,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733156400,
+          "chapter_completion_rate": 0.7647
+        },
+        {
+          "event_ts": 1733242800,
+          "chapter_completion_rate": 0.7577
+        },
+        {
+          "event_ts": 1733329200,
+          "chapter_completion_rate": 0.6746
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0027",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733416200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733157000,
+          "chapter_completion_rate": 0.5517
+        },
+        {
+          "event_ts": 1733243400,
+          "chapter_completion_rate": 0.6478
+        },
+        {
+          "event_ts": 1733329800,
+          "chapter_completion_rate": 0.6
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0028",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733416800,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733157600,
+          "chapter_completion_rate": 0.7439
+        },
+        {
+          "event_ts": 1733244000,
+          "chapter_completion_rate": 0.8138
+        },
+        {
+          "event_ts": 1733330400,
+          "chapter_completion_rate": 0.6927
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0029",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733417400,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733158200,
+          "chapter_completion_rate": 0.4437
+        },
+        {
+          "event_ts": 1733244600,
+          "chapter_completion_rate": 0.4403
+        },
+        {
+          "event_ts": 1733331000,
+          "chapter_completion_rate": 0.4341
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0030",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733418000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733158800,
+          "chapter_completion_rate": 0.4894
+        },
+        {
+          "event_ts": 1733245200,
+          "chapter_completion_rate": 0.4848
+        },
+        {
+          "event_ts": 1733331600,
+          "chapter_completion_rate": 0.6085
+        },
+        {
+          "event_ts": 1733421600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0031",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733418600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733159400,
+          "chapter_completion_rate": 0.374
+        },
+        {
+          "event_ts": 1733245800,
+          "chapter_completion_rate": 0.4546
+        },
+        {
+          "event_ts": 1733332200,
+          "chapter_completion_rate": 0.5018
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0032",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733419200,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733160000,
+          "chapter_completion_rate": 0.4115
+        },
+        {
+          "event_ts": 1733246400,
+          "chapter_completion_rate": 0.3951
+        },
+        {
+          "event_ts": 1733332800,
+          "chapter_completion_rate": 0.3869
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0033",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733419800,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733160600,
+          "chapter_completion_rate": 0.3903
+        },
+        {
+          "event_ts": 1733247000,
+          "chapter_completion_rate": 0.4598
+        },
+        {
+          "event_ts": 1733333400,
+          "chapter_completion_rate": 0.4086
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0034",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733420400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733161200,
+          "chapter_completion_rate": 0.8801
+        },
+        {
+          "event_ts": 1733247600,
+          "chapter_completion_rate": 0.8825
+        },
+        {
+          "event_ts": 1733334000,
+          "chapter_completion_rate": 0.8395
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0035",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733421000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733161800,
+          "chapter_completion_rate": 0.8665
+        },
+        {
+          "event_ts": 1733248200,
+          "chapter_completion_rate": 0.7217
+        },
+        {
+          "event_ts": 1733334600,
+          "chapter_completion_rate": 0.8149
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0036",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733421600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733162400,
+          "chapter_completion_rate": 0.4049
+        },
+        {
+          "event_ts": 1733248800,
+          "chapter_completion_rate": 0.35
+        },
+        {
+          "event_ts": 1733335200,
+          "chapter_completion_rate": 0.3281
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0037",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733422200,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733163000,
+          "chapter_completion_rate": 0.6821
+        },
+        {
+          "event_ts": 1733249400,
+          "chapter_completion_rate": 0.6263
+        },
+        {
+          "event_ts": 1733335800,
+          "chapter_completion_rate": 0.682
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0038",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733422800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733163600,
+          "chapter_completion_rate": 0.3562
+        },
+        {
+          "event_ts": 1733250000,
+          "chapter_completion_rate": 0.3156
+        },
+        {
+          "event_ts": 1733336400,
+          "chapter_completion_rate": 0.4004
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0039",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733423400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733164200,
+          "chapter_completion_rate": 0.7912
+        },
+        {
+          "event_ts": 1733250600,
+          "chapter_completion_rate": 0.9211
+        },
+        {
+          "event_ts": 1733337000,
+          "chapter_completion_rate": 0.9038
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0040",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733424000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733164800,
+          "chapter_completion_rate": 0.6977
+        },
+        {
+          "event_ts": 1733251200,
+          "chapter_completion_rate": 0.6197
+        },
+        {
+          "event_ts": 1733337600,
+          "chapter_completion_rate": 0.6603
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0041",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733424600,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733165400,
+          "chapter_completion_rate": 0.668
+        },
+        {
+          "event_ts": 1733251800,
+          "chapter_completion_rate": 0.697
+        },
+        {
+          "event_ts": 1733338200,
+          "chapter_completion_rate": 0.6499
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0042",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733425200,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733166000,
+          "chapter_completion_rate": 0.7193
+        },
+        {
+          "event_ts": 1733252400,
+          "chapter_completion_rate": 0.728
+        },
+        {
+          "event_ts": 1733338800,
+          "chapter_completion_rate": 0.7106
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0043",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733425800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733166600,
+          "chapter_completion_rate": 0.5721
+        },
+        {
+          "event_ts": 1733253000,
+          "chapter_completion_rate": 0.6391
+        },
+        {
+          "event_ts": 1733339400,
+          "chapter_completion_rate": 0.6136
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0044",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733426400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733167200,
+          "chapter_completion_rate": 0.4741
+        },
+        {
+          "event_ts": 1733253600,
+          "chapter_completion_rate": 0.5288
+        },
+        {
+          "event_ts": 1733340000,
+          "chapter_completion_rate": 0.5289
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0045",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733427000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733167800,
+          "chapter_completion_rate": 0.6552
+        },
+        {
+          "event_ts": 1733254200,
+          "chapter_completion_rate": 0.6368
+        },
+        {
+          "event_ts": 1733340600,
+          "chapter_completion_rate": 0.6275
+        },
+        {
+          "event_ts": 1733430600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0046",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733427600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733168400,
+          "chapter_completion_rate": 0.5111
+        },
+        {
+          "event_ts": 1733254800,
+          "chapter_completion_rate": 0.6001
+        },
+        {
+          "event_ts": 1733341200,
+          "chapter_completion_rate": 0.5126
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0047",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733428200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733169000,
+          "chapter_completion_rate": 0.7337
+        },
+        {
+          "event_ts": 1733255400,
+          "chapter_completion_rate": 0.7546
+        },
+        {
+          "event_ts": 1733341800,
+          "chapter_completion_rate": 0.7778
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0048",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733428800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733169600,
+          "chapter_completion_rate": 0.4661
+        },
+        {
+          "event_ts": 1733256000,
+          "chapter_completion_rate": 0.4669
+        },
+        {
+          "event_ts": 1733342400,
+          "chapter_completion_rate": 0.491
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0049",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733429400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733170200,
+          "chapter_completion_rate": 0.5957
+        },
+        {
+          "event_ts": 1733256600,
+          "chapter_completion_rate": 0.5366
+        },
+        {
+          "event_ts": 1733343000,
+          "chapter_completion_rate": 0.6414
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0050",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733430000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733170800,
+          "chapter_completion_rate": 0.366
+        },
+        {
+          "event_ts": 1733257200,
+          "chapter_completion_rate": 0.3737
+        },
+        {
+          "event_ts": 1733343600,
+          "chapter_completion_rate": 0.4173
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0051",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733430600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733171400,
+          "chapter_completion_rate": 0.4444
+        },
+        {
+          "event_ts": 1733257800,
+          "chapter_completion_rate": 0.4261
+        },
+        {
+          "event_ts": 1733344200,
+          "chapter_completion_rate": 0.4982
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0052",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733431200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733172000,
+          "chapter_completion_rate": 0.388
+        },
+        {
+          "event_ts": 1733258400,
+          "chapter_completion_rate": 0.4518
+        },
+        {
+          "event_ts": 1733344800,
+          "chapter_completion_rate": 0.4937
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0053",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733431800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733172600,
+          "chapter_completion_rate": 0.8256
+        },
+        {
+          "event_ts": 1733259000,
+          "chapter_completion_rate": 0.813
+        },
+        {
+          "event_ts": 1733345400,
+          "chapter_completion_rate": 0.867
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0054",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733432400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733173200,
+          "chapter_completion_rate": 0.8395
+        },
+        {
+          "event_ts": 1733259600,
+          "chapter_completion_rate": 0.8614
+        },
+        {
+          "event_ts": 1733346000,
+          "chapter_completion_rate": 0.8632
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0055",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733433000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733173800,
+          "chapter_completion_rate": 0.8428
+        },
+        {
+          "event_ts": 1733260200,
+          "chapter_completion_rate": 0.8582
+        },
+        {
+          "event_ts": 1733346600,
+          "chapter_completion_rate": 0.7365
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0056",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733433600,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733174400,
+          "chapter_completion_rate": 0.5882
+        },
+        {
+          "event_ts": 1733260800,
+          "chapter_completion_rate": 0.5319
+        },
+        {
+          "event_ts": 1733347200,
+          "chapter_completion_rate": 0.5594
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0057",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733434200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733175000,
+          "chapter_completion_rate": 0.9394
+        },
+        {
+          "event_ts": 1733261400,
+          "chapter_completion_rate": 0.8597
+        },
+        {
+          "event_ts": 1733347800,
+          "chapter_completion_rate": 0.8377
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0058",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733434800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733175600,
+          "chapter_completion_rate": 0.7091
+        },
+        {
+          "event_ts": 1733262000,
+          "chapter_completion_rate": 0.7585
+        },
+        {
+          "event_ts": 1733348400,
+          "chapter_completion_rate": 0.824
+        }
+      ]
+    },
+    {
+      "reader_id": "lib_reader_exp_new_author_boost_0059",
+      "experiment_id": "exp_new_author_boost",
+      "variant_id": "fresh_author_prior",
+      "is_control": false,
+      "exposure_ts": 1733435400,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733176200,
+          "chapter_completion_rate": 0.7962
+        },
+        {
+          "event_ts": 1733262600,
+          "chapter_completion_rate": 0.7612
+        },
+        {
+          "event_ts": 1733349000,
+          "chapter_completion_rate": 0.7597
+        }
+      ]
+    }
+  ]
+}

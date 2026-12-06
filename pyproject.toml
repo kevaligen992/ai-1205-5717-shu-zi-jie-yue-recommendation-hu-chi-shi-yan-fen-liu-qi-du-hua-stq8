@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ebook_ab_breaker"
+version = "0.1.0"
+description = "Public digital library booklist recommendation mutex experiment bucketing and chapter-1 dropout circuit breaker."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+ebook-ab-breaker = "ebook_ab_breaker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

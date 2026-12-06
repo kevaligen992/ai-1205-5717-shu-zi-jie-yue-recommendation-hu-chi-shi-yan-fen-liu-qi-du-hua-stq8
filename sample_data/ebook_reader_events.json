@@ -1,0 +1,500 @@
+{
+  "layer_id": "shelf_home_rec_v1",
+  "reader_requests": [
+    {
+      "reader_id": "probe_reader_0000",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530000
+    },
+    {
+      "reader_id": "probe_reader_0001",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530010
+    },
+    {
+      "reader_id": "probe_reader_0002",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530020
+    },
+    {
+      "reader_id": "probe_reader_0003",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530030
+    },
+    {
+      "reader_id": "probe_reader_0004",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530040
+    },
+    {
+      "reader_id": "probe_reader_0005",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530050
+    },
+    {
+      "reader_id": "probe_reader_0006",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530060
+    },
+    {
+      "reader_id": "probe_reader_0007",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530070
+    },
+    {
+      "reader_id": "probe_reader_0008",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530080
+    },
+    {
+      "reader_id": "probe_reader_0009",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530090
+    },
+    {
+      "reader_id": "probe_reader_0010",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530100
+    },
+    {
+      "reader_id": "probe_reader_0011",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530110
+    },
+    {
+      "reader_id": "probe_reader_0012",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530120
+    },
+    {
+      "reader_id": "probe_reader_0013",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530130
+    },
+    {
+      "reader_id": "probe_reader_0014",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530140
+    },
+    {
+      "reader_id": "probe_reader_0015",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530150
+    },
+    {
+      "reader_id": "probe_reader_0016",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530160
+    },
+    {
+      "reader_id": "probe_reader_0017",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530170
+    },
+    {
+      "reader_id": "probe_reader_0018",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530180
+    },
+    {
+      "reader_id": "probe_reader_0019",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530190
+    },
+    {
+      "reader_id": "probe_reader_0020",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530200
+    },
+    {
+      "reader_id": "probe_reader_0021",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530210
+    },
+    {
+      "reader_id": "probe_reader_0022",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530220
+    },
+    {
+      "reader_id": "probe_reader_0023",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530230
+    },
+    {
+      "reader_id": "probe_reader_0024",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530240
+    },
+    {
+      "reader_id": "probe_reader_0025",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530250
+    },
+    {
+      "reader_id": "probe_reader_0026",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530260
+    },
+    {
+      "reader_id": "probe_reader_0027",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530270
+    },
+    {
+      "reader_id": "probe_reader_0028",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530280
+    },
+    {
+      "reader_id": "probe_reader_0029",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530290
+    },
+    {
+      "reader_id": "probe_reader_0030",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530300
+    },
+    {
+      "reader_id": "probe_reader_0031",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530310
+    },
+    {
+      "reader_id": "probe_reader_0032",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530320
+    },
+    {
+      "reader_id": "probe_reader_0033",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530330
+    },
+    {
+      "reader_id": "probe_reader_0034",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530340
+    },
+    {
+      "reader_id": "probe_reader_0035",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530350
+    },
+    {
+      "reader_id": "probe_reader_0036",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530360
+    },
+    {
+      "reader_id": "probe_reader_0037",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530370
+    },
+    {
+      "reader_id": "probe_reader_0038",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530380
+    },
+    {
+      "reader_id": "probe_reader_0039",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530390
+    },
+    {
+      "reader_id": "probe_reader_0040",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530400
+    },
+    {
+      "reader_id": "probe_reader_0041",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530410
+    },
+    {
+      "reader_id": "probe_reader_0042",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530420
+    },
+    {
+      "reader_id": "probe_reader_0043",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530430
+    },
+    {
+      "reader_id": "probe_reader_0044",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530440
+    },
+    {
+      "reader_id": "probe_reader_0045",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530450
+    },
+    {
+      "reader_id": "probe_reader_0046",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530460
+    },
+    {
+      "reader_id": "probe_reader_0047",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530470
+    },
+    {
+      "reader_id": "probe_reader_0048",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530480
+    },
+    {
+      "reader_id": "probe_reader_0049",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530490
+    },
+    {
+      "reader_id": "probe_reader_0050",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530500
+    },
+    {
+      "reader_id": "probe_reader_0051",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530510
+    },
+    {
+      "reader_id": "probe_reader_0052",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530520
+    },
+    {
+      "reader_id": "probe_reader_0053",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530530
+    },
+    {
+      "reader_id": "probe_reader_0054",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530540
+    },
+    {
+      "reader_id": "probe_reader_0055",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530550
+    },
+    {
+      "reader_id": "probe_reader_0056",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530560
+    },
+    {
+      "reader_id": "probe_reader_0057",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530570
+    },
+    {
+      "reader_id": "probe_reader_0058",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530580
+    },
+    {
+      "reader_id": "probe_reader_0059",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530590
+    },
+    {
+      "reader_id": "probe_reader_0060",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530600
+    },
+    {
+      "reader_id": "probe_reader_0061",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530610
+    },
+    {
+      "reader_id": "probe_reader_0062",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530620
+    },
+    {
+      "reader_id": "probe_reader_0063",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530630
+    },
+    {
+      "reader_id": "probe_reader_0064",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530640
+    },
+    {
+      "reader_id": "probe_reader_0065",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530650
+    },
+    {
+      "reader_id": "probe_reader_0066",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530660
+    },
+    {
+      "reader_id": "probe_reader_0067",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530670
+    },
+    {
+      "reader_id": "probe_reader_0068",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530680
+    },
+    {
+      "reader_id": "probe_reader_0069",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530690
+    },
+    {
+      "reader_id": "probe_reader_0070",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530700
+    },
+    {
+      "reader_id": "probe_reader_0071",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530710
+    },
+    {
+      "reader_id": "probe_reader_0072",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530720
+    },
+    {
+      "reader_id": "probe_reader_0073",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530730
+    },
+    {
+      "reader_id": "probe_reader_0074",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530740
+    },
+    {
+      "reader_id": "probe_reader_0075",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530750
+    },
+    {
+      "reader_id": "probe_reader_0076",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530760
+    },
+    {
+      "reader_id": "probe_reader_0077",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530770
+    },
+    {
+      "reader_id": "probe_reader_0078",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530780
+    },
+    {
+      "reader_id": "probe_reader_0079",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530790
+    }
+  ],
+  "sample_srm_observations": {
+    "experiment_id": "exp_cf_rerank",
+    "observations": [
+      {
+        "variant_id": "control_base",
+        "observed_count": 1520,
+        "expected_slot_weight": 0.5
+      },
+      {
+        "variant_id": "cf_v2_rerank",
+        "observed_count": 1480,
+        "expected_slot_weight": 0.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,5277 @@
+{
+  "layer_id": "shelf_home_rec_v1",
+  "total_slots": 10000,
+  "hash_salt": "publib_shelf_2026_v1",
+  "experiments": [
+    {
+      "experiment_id": "exp_clickbait_title_rank",
+      "layer_id": "shelf_home_rec_v1",
+      "traffic_ratio": 0.3735,
+      "description": "标题党高点击书单推荐实验（触发首章弃读熔断）",
+      "variants": [
+        {
+          "variant_id": "control_base",
+          "weight": 0.5,
+          "is_control": true
+        },
+        {
+          "variant_id": "clickbait_boost_v3",
+          "weight": 0.5,
+          "is_control": false
+        }
+      ]
+    },
+    {
+      "experiment_id": "exp_srm_skewed_shelf",
+      "layer_id": "shelf_home_rec_v1",
+      "traffic_ratio": 0.3817,
+      "description": "分流偏斜书单推荐实验（触发SRM检验告警）",
+      "variants": [
+        {
+          "variant_id": "control_base",
+          "weight": 0.5,
+          "is_control": true
+        },
+        {
+          "variant_id": "skewed_neural_rank",
+          "weight": 0.5,
+          "is_control": false
+        }
+      ]
+    },
+    {
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "layer_id": "shelf_home_rec_v1",
+      "traffic_ratio": 0.2448,
+      "description": "零借阅冷启动空桶保护验证实验",
+      "variants": [
+        {
+          "variant_id": "control_base",
+          "weight": 0.5,
+          "is_control": true
+        },
+        {
+          "variant_id": "cold_zero_borrow",
+          "weight": 0.5,
+          "is_control": false
+        }
+      ]
+    }
+  ],
+  "targeting_rules": [
+    {
+      "rule_id": "rule_academic_std",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "priority_score": 40,
+      "rule_type": "standard_ab",
+      "action": "force_variant",
+      "target_variant_id": "skewed_neural_rank"
+    },
+    {
+      "rule_id": "rule_academic_emergency",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "experiment_id": "exp_clickbait_title_rank",
+      "priority_score": 95,
+      "rule_type": "emergency_pin",
+      "action": "force_variant",
+      "target_variant_id": "clickbait_boost_v3"
+    },
+    {
+      "rule_id": "rule_new_borrower_a",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "priority_score": 80,
+      "rule_type": "curation_whitelist",
+      "action": "force_variant",
+      "target_variant_id": "cold_zero_borrow"
+    },
+    {
+      "rule_id": "rule_new_borrower_b",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "experiment_id": "exp_clickbait_title_rank",
+      "priority_score": 80,
+      "rule_type": "standard_ab",
+      "action": "force_variant",
+      "target_variant_id": "clickbait_boost_v3"
+    }
+  ],
+  "borrow_outcomes": [
+    {
+      "reader_id": "deg_cb_0000",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733500000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733240800,
+          "chapter_completion_rate": 0.8383
+        },
+        {
+          "event_ts": 1733327200,
+          "chapter_completion_rate": 0.7071
+        },
+        {
+          "event_ts": 1733413600,
+          "chapter_completion_rate": 0.7495
+        },
+        {
+          "event_ts": 1733503600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0001",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733500300,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733241100,
+          "chapter_completion_rate": 0.7684
+        },
+        {
+          "event_ts": 1733327500,
+          "chapter_completion_rate": 0.6685
+        },
+        {
+          "event_ts": 1733413900,
+          "chapter_completion_rate": 0.7768
+        },
+        {
+          "event_ts": 1733503900,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0002",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733500600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733241400,
+          "chapter_completion_rate": 0.6645
+        },
+        {
+          "event_ts": 1733327800,
+          "chapter_completion_rate": 0.7074
+        },
+        {
+          "event_ts": 1733414200,
+          "chapter_completion_rate": 0.6804
+        },
+        {
+          "event_ts": 1733504200,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0003",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733500900,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733241700,
+          "chapter_completion_rate": 0.6011
+        },
+        {
+          "event_ts": 1733328100,
+          "chapter_completion_rate": 0.5979
+        },
+        {
+          "event_ts": 1733414500,
+          "chapter_completion_rate": 0.6155
+        },
+        {
+          "event_ts": 1733504500,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0004",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733501200,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733242000,
+          "chapter_completion_rate": 0.7569
+        },
+        {
+          "event_ts": 1733328400,
+          "chapter_completion_rate": 0.767
+        },
+        {
+          "event_ts": 1733414800,
+          "chapter_completion_rate": 0.72
+        },
+        {
+          "event_ts": 1733504800,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0005",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733501500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733242300,
+          "chapter_completion_rate": 0.7318
+        },
+        {
+          "event_ts": 1733328700,
+          "chapter_completion_rate": 0.741
+        },
+        {
+          "event_ts": 1733415100,
+          "chapter_completion_rate": 0.7001
+        },
+        {
+          "event_ts": 1733505100,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0006",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733501800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733242600,
+          "chapter_completion_rate": 0.6742
+        },
+        {
+          "event_ts": 1733329000,
+          "chapter_completion_rate": 0.7178
+        },
+        {
+          "event_ts": 1733415400,
+          "chapter_completion_rate": 0.6467
+        },
+        {
+          "event_ts": 1733505400,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0007",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733502100,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733242900,
+          "chapter_completion_rate": 0.7123
+        },
+        {
+          "event_ts": 1733329300,
+          "chapter_completion_rate": 0.6902
+        },
+        {
+          "event_ts": 1733415700,
+          "chapter_completion_rate": 0.7215
+        },
+        {
+          "event_ts": 1733505700,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0008",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733502400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733243200,
+          "chapter_completion_rate": 0.8384
+        },
+        {
+          "event_ts": 1733329600,
+          "chapter_completion_rate": 0.7523
+        },
+        {
+          "event_ts": 1733416000,
+          "chapter_completion_rate": 0.7844
+        },
+        {
+          "event_ts": 1733506000,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0009",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733502700,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733243500,
+          "chapter_completion_rate": 0.8823
+        },
+        {
+          "event_ts": 1733329900,
+          "chapter_completion_rate": 0.7479
+        },
+        {
+          "event_ts": 1733416300,
+          "chapter_completion_rate": 0.7817
+        },
+        {
+          "event_ts": 1733506300,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0010",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733503000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733243800,
+          "chapter_completion_rate": 0.6552
+        },
+        {
+          "event_ts": 1733330200,
+          "chapter_completion_rate": 0.6484
+        },
+        {
+          "event_ts": 1733416600,
+          "chapter_completion_rate": 0.705
+        },
+        {
+          "event_ts": 1733506600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0011",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733503300,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733244100,
+          "chapter_completion_rate": 0.7898
+        },
+        {
+          "event_ts": 1733330500,
+          "chapter_completion_rate": 0.7716
+        },
+        {
+          "event_ts": 1733416900,
+          "chapter_completion_rate": 0.7491
+        },
+        {
+          "event_ts": 1733506900,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0012",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733503600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733244400,
+          "chapter_completion_rate": 0.8352
+        },
+        {
+          "event_ts": 1733330800,
+          "chapter_completion_rate": 0.7674
+        },
+        {
+          "event_ts": 1733417200,
+          "chapter_completion_rate": 0.7853
+        },
+        {
+          "event_ts": 1733507200,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0013",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733503900,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733244700,
+          "chapter_completion_rate": 0.8284
+        },
+        {
+          "event_ts": 1733331100,
+          "chapter_completion_rate": 0.865
+        },
+        {
+          "event_ts": 1733417500,
+          "chapter_completion_rate": 0.8359
+        },
+        {
+          "event_ts": 1733507500,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0014",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733504200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733245000,
+          "chapter_completion_rate": 0.6421
+        },
+        {
+          "event_ts": 1733331400,
+          "chapter_completion_rate": 0.6295
+        },
+        {
+          "event_ts": 1733417800,
+          "chapter_completion_rate": 0.589
+        },
+        {
+          "event_ts": 1733507800,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0015",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733504500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733245300,
+          "chapter_completion_rate": 0.8067
+        },
+        {
+          "event_ts": 1733331700,
+          "chapter_completion_rate": 0.8618
+        },
+        {
+          "event_ts": 1733418100,
+          "chapter_completion_rate": 0.8692
+        },
+        {
+          "event_ts": 1733508100,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0016",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733504800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733245600,
+          "chapter_completion_rate": 0.6571
+        },
+        {
+          "event_ts": 1733332000,
+          "chapter_completion_rate": 0.7318
+        },
+        {
+          "event_ts": 1733418400,
+          "chapter_completion_rate": 0.6735
+        },
+        {
+          "event_ts": 1733508400,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0017",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733505100,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733245900,
+          "chapter_completion_rate": 0.7031
+        },
+        {
+          "event_ts": 1733332300,
+          "chapter_completion_rate": 0.6329
+        },
+        {
+          "event_ts": 1733418700,
+          "chapter_completion_rate": 0.7172
+        },
+        {
+          "event_ts": 1733508700,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0018",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733505400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733246200,
+          "chapter_completion_rate": 0.7177
+        },
+        {
+          "event_ts": 1733332600,
+          "chapter_completion_rate": 0.7894
+        },
+        {
+          "event_ts": 1733419000,
+          "chapter_completion_rate": 0.8114
+        },
+        {
+          "event_ts": 1733509000,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0019",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733505700,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733246500,
+          "chapter_completion_rate": 0.6378
+        },
+        {
+          "event_ts": 1733332900,
+          "chapter_completion_rate": 0.7256
+        },
+        {
+          "event_ts": 1733419300,
+          "chapter_completion_rate": 0.6077
+        },
+        {
+          "event_ts": 1733509300,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0020",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733506000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733246800,
+          "chapter_completion_rate": 0.8705
+        },
+        {
+          "event_ts": 1733333200,
+          "chapter_completion_rate": 0.7934
+        },
+        {
+          "event_ts": 1733419600,
+          "chapter_completion_rate": 0.8695
+        },
+        {
+          "event_ts": 1733509600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0021",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733506300,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733247100,
+          "chapter_completion_rate": 0.5637
+        },
+        {
+          "event_ts": 1733333500,
+          "chapter_completion_rate": 0.5866
+        },
+        {
+          "event_ts": 1733419900,
+          "chapter_completion_rate": 0.7056
+        },
+        {
+          "event_ts": 1733509900,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0022",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733506600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733247400,
+          "chapter_completion_rate": 0.6003
+        },
+        {
+          "event_ts": 1733333800,
+          "chapter_completion_rate": 0.6878
+        },
+        {
+          "event_ts": 1733420200,
+          "chapter_completion_rate": 0.6204
+        },
+        {
+          "event_ts": 1733510200,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0023",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733506900,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733247700,
+          "chapter_completion_rate": 0.6761
+        },
+        {
+          "event_ts": 1733334100,
+          "chapter_completion_rate": 0.6893
+        },
+        {
+          "event_ts": 1733420500,
+          "chapter_completion_rate": 0.6708
+        },
+        {
+          "event_ts": 1733510500,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0024",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733507200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733248000,
+          "chapter_completion_rate": 0.721
+        },
+        {
+          "event_ts": 1733334400,
+          "chapter_completion_rate": 0.6908
+        },
+        {
+          "event_ts": 1733420800,
+          "chapter_completion_rate": 0.6451
+        },
+        {
+          "event_ts": 1733510800,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0025",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733507500,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733248300,
+          "chapter_completion_rate": 0.6767
+        },
+        {
+          "event_ts": 1733334700,
+          "chapter_completion_rate": 0.6372
+        },
+        {
+          "event_ts": 1733421100,
+          "chapter_completion_rate": 0.6467
+        },
+        {
+          "event_ts": 1733511100,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0026",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733507800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733248600,
+          "chapter_completion_rate": 0.7467
+        },
+        {
+          "event_ts": 1733335000,
+          "chapter_completion_rate": 0.8168
+        },
+        {
+          "event_ts": 1733421400,
+          "chapter_completion_rate": 0.8101
+        },
+        {
+          "event_ts": 1733511400,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0027",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733508100,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733248900,
+          "chapter_completion_rate": 0.5529
+        },
+        {
+          "event_ts": 1733335300,
+          "chapter_completion_rate": 0.5493
+        },
+        {
+          "event_ts": 1733421700,
+          "chapter_completion_rate": 0.5734
+        },
+        {
+          "event_ts": 1733511700,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0028",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733508400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733249200,
+          "chapter_completion_rate": 0.6026
+        },
+        {
+          "event_ts": 1733335600,
+          "chapter_completion_rate": 0.6209
+        },
+        {
+          "event_ts": 1733422000,
+          "chapter_completion_rate": 0.6771
+        },
+        {
+          "event_ts": 1733512000,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0029",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733508700,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733249500,
+          "chapter_completion_rate": 0.6323
+        },
+        {
+          "event_ts": 1733335900,
+          "chapter_completion_rate": 0.7227
+        },
+        {
+          "event_ts": 1733422300,
+          "chapter_completion_rate": 0.6811
+        },
+        {
+          "event_ts": 1733512300,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0030",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733509000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733249800,
+          "chapter_completion_rate": 0.5901
+        },
+        {
+          "event_ts": 1733336200,
+          "chapter_completion_rate": 0.6599
+        },
+        {
+          "event_ts": 1733422600,
+          "chapter_completion_rate": 0.5911
+        },
+        {
+          "event_ts": 1733512600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0031",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733509300,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733250100,
+          "chapter_completion_rate": 0.9093
+        },
+        {
+          "event_ts": 1733336500,
+          "chapter_completion_rate": 0.757
+        },
+        {
+          "event_ts": 1733422900,
+          "chapter_completion_rate": 0.8784
+        },
+        {
+          "event_ts": 1733512900,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0032",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733509600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733250400,
+          "chapter_completion_rate": 0.7511
+        },
+        {
+          "event_ts": 1733336800,
+          "chapter_completion_rate": 0.7014
+        },
+        {
+          "event_ts": 1733423200,
+          "chapter_completion_rate": 0.7549
+        },
+        {
+          "event_ts": 1733513200,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0033",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733509900,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733250700,
+          "chapter_completion_rate": 0.579
+        },
+        {
+          "event_ts": 1733337100,
+          "chapter_completion_rate": 0.6126
+        },
+        {
+          "event_ts": 1733423500,
+          "chapter_completion_rate": 0.5587
+        },
+        {
+          "event_ts": 1733513500,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0034",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733510200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733251000,
+          "chapter_completion_rate": 0.6767
+        },
+        {
+          "event_ts": 1733337400,
+          "chapter_completion_rate": 0.8122
+        },
+        {
+          "event_ts": 1733423800,
+          "chapter_completion_rate": 0.7672
+        },
+        {
+          "event_ts": 1733513800,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0035",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733510500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733251300,
+          "chapter_completion_rate": 0.688
+        },
+        {
+          "event_ts": 1733337700,
+          "chapter_completion_rate": 0.6427
+        },
+        {
+          "event_ts": 1733424100,
+          "chapter_completion_rate": 0.5472
+        },
+        {
+          "event_ts": 1733514100,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0036",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733510800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733251600,
+          "chapter_completion_rate": 0.7122
+        },
+        {
+          "event_ts": 1733338000,
+          "chapter_completion_rate": 0.682
+        },
+        {
+          "event_ts": 1733424400,
+          "chapter_completion_rate": 0.7096
+        },
+        {
+          "event_ts": 1733514400,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0037",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733511100,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733251900,
+          "chapter_completion_rate": 0.7664
+        },
+        {
+          "event_ts": 1733338300,
+          "chapter_completion_rate": 0.7926
+        },
+        {
+          "event_ts": 1733424700,
+          "chapter_completion_rate": 0.7411
+        },
+        {
+          "event_ts": 1733514700,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0038",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733511400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733252200,
+          "chapter_completion_rate": 0.6936
+        },
+        {
+          "event_ts": 1733338600,
+          "chapter_completion_rate": 0.7112
+        },
+        {
+          "event_ts": 1733425000,
+          "chapter_completion_rate": 0.7804
+        },
+        {
+          "event_ts": 1733515000,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0039",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733511700,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733252500,
+          "chapter_completion_rate": 0.6356
+        },
+        {
+          "event_ts": 1733338900,
+          "chapter_completion_rate": 0.6598
+        },
+        {
+          "event_ts": 1733425300,
+          "chapter_completion_rate": 0.576
+        },
+        {
+          "event_ts": 1733515300,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0040",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733512000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733252800,
+          "chapter_completion_rate": 0.809
+        },
+        {
+          "event_ts": 1733339200,
+          "chapter_completion_rate": 0.8056
+        },
+        {
+          "event_ts": 1733425600,
+          "chapter_completion_rate": 0.7898
+        },
+        {
+          "event_ts": 1733515600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0041",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733512300,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733253100,
+          "chapter_completion_rate": 0.7336
+        },
+        {
+          "event_ts": 1733339500,
+          "chapter_completion_rate": 0.7679
+        },
+        {
+          "event_ts": 1733425900,
+          "chapter_completion_rate": 0.7242
+        },
+        {
+          "event_ts": 1733515900,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0042",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733512600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733253400,
+          "chapter_completion_rate": 0.6684
+        },
+        {
+          "event_ts": 1733339800,
+          "chapter_completion_rate": 0.7688
+        },
+        {
+          "event_ts": 1733426200,
+          "chapter_completion_rate": 0.6349
+        },
+        {
+          "event_ts": 1733516200,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0043",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733512900,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733253700,
+          "chapter_completion_rate": 0.5909
+        },
+        {
+          "event_ts": 1733340100,
+          "chapter_completion_rate": 0.66
+        },
+        {
+          "event_ts": 1733426500,
+          "chapter_completion_rate": 0.5344
+        },
+        {
+          "event_ts": 1733516500,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0044",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733513200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733254000,
+          "chapter_completion_rate": 0.75
+        },
+        {
+          "event_ts": 1733340400,
+          "chapter_completion_rate": 0.7347
+        },
+        {
+          "event_ts": 1733426800,
+          "chapter_completion_rate": 0.6487
+        },
+        {
+          "event_ts": 1733516800,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0045",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733513500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733254300,
+          "chapter_completion_rate": 0.7066
+        },
+        {
+          "event_ts": 1733340700,
+          "chapter_completion_rate": 0.7367
+        },
+        {
+          "event_ts": 1733427100,
+          "chapter_completion_rate": 0.7298
+        },
+        {
+          "event_ts": 1733517100,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0046",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733513800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733254600,
+          "chapter_completion_rate": 0.6056
+        },
+        {
+          "event_ts": 1733341000,
+          "chapter_completion_rate": 0.6239
+        },
+        {
+          "event_ts": 1733427400,
+          "chapter_completion_rate": 0.5828
+        },
+        {
+          "event_ts": 1733517400,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0047",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733514100,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733254900,
+          "chapter_completion_rate": 0.7933
+        },
+        {
+          "event_ts": 1733341300,
+          "chapter_completion_rate": 0.6786
+        },
+        {
+          "event_ts": 1733427700,
+          "chapter_completion_rate": 0.7696
+        },
+        {
+          "event_ts": 1733517700,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0048",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733514400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733255200,
+          "chapter_completion_rate": 0.7841
+        },
+        {
+          "event_ts": 1733341600,
+          "chapter_completion_rate": 0.8265
+        },
+        {
+          "event_ts": 1733428000,
+          "chapter_completion_rate": 0.7135
+        },
+        {
+          "event_ts": 1733518000,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0049",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733514700,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733255500,
+          "chapter_completion_rate": 0.8894
+        },
+        {
+          "event_ts": 1733341900,
+          "chapter_completion_rate": 0.8179
+        },
+        {
+          "event_ts": 1733428300,
+          "chapter_completion_rate": 0.7769
+        },
+        {
+          "event_ts": 1733518300,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0050",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733515000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733255800,
+          "chapter_completion_rate": 0.6435
+        },
+        {
+          "event_ts": 1733342200,
+          "chapter_completion_rate": 0.6514
+        },
+        {
+          "event_ts": 1733428600,
+          "chapter_completion_rate": 0.5853
+        },
+        {
+          "event_ts": 1733518600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0051",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733515300,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733256100,
+          "chapter_completion_rate": 0.6553
+        },
+        {
+          "event_ts": 1733342500,
+          "chapter_completion_rate": 0.7176
+        },
+        {
+          "event_ts": 1733428900,
+          "chapter_completion_rate": 0.7622
+        },
+        {
+          "event_ts": 1733518900,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0052",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733515600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733256400,
+          "chapter_completion_rate": 0.8497
+        },
+        {
+          "event_ts": 1733342800,
+          "chapter_completion_rate": 0.8194
+        },
+        {
+          "event_ts": 1733429200,
+          "chapter_completion_rate": 0.8954
+        },
+        {
+          "event_ts": 1733519200,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0053",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733515900,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733256700,
+          "chapter_completion_rate": 0.6951
+        },
+        {
+          "event_ts": 1733343100,
+          "chapter_completion_rate": 0.6238
+        },
+        {
+          "event_ts": 1733429500,
+          "chapter_completion_rate": 0.7154
+        },
+        {
+          "event_ts": 1733519500,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0054",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733516200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733257000,
+          "chapter_completion_rate": 0.7244
+        },
+        {
+          "event_ts": 1733343400,
+          "chapter_completion_rate": 0.8718
+        },
+        {
+          "event_ts": 1733429800,
+          "chapter_completion_rate": 0.8442
+        },
+        {
+          "event_ts": 1733519800,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0055",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733516500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733257300,
+          "chapter_completion_rate": 0.7126
+        },
+        {
+          "event_ts": 1733343700,
+          "chapter_completion_rate": 0.7682
+        },
+        {
+          "event_ts": 1733430100,
+          "chapter_completion_rate": 0.7496
+        },
+        {
+          "event_ts": 1733520100,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0056",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733516800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733257600,
+          "chapter_completion_rate": 0.848
+        },
+        {
+          "event_ts": 1733344000,
+          "chapter_completion_rate": 0.7532
+        },
+        {
+          "event_ts": 1733430400,
+          "chapter_completion_rate": 0.8625
+        },
+        {
+          "event_ts": 1733520400,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0057",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733517100,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733257900,
+          "chapter_completion_rate": 0.7964
+        },
+        {
+          "event_ts": 1733344300,
+          "chapter_completion_rate": 0.7646
+        },
+        {
+          "event_ts": 1733430700,
+          "chapter_completion_rate": 0.7271
+        },
+        {
+          "event_ts": 1733520700,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0058",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733517400,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733258200,
+          "chapter_completion_rate": 0.7205
+        },
+        {
+          "event_ts": 1733344600,
+          "chapter_completion_rate": 0.7402
+        },
+        {
+          "event_ts": 1733431000,
+          "chapter_completion_rate": 0.6816
+        },
+        {
+          "event_ts": 1733521000,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0059",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733517700,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733258500,
+          "chapter_completion_rate": 0.6554
+        },
+        {
+          "event_ts": 1733344900,
+          "chapter_completion_rate": 0.6668
+        },
+        {
+          "event_ts": 1733431300,
+          "chapter_completion_rate": 0.6838
+        },
+        {
+          "event_ts": 1733521300,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0060",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733518000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733258800,
+          "chapter_completion_rate": 0.7449
+        },
+        {
+          "event_ts": 1733345200,
+          "chapter_completion_rate": 0.6535
+        },
+        {
+          "event_ts": 1733431600,
+          "chapter_completion_rate": 0.708
+        },
+        {
+          "event_ts": 1733521600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0061",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733518300,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733259100,
+          "chapter_completion_rate": 0.755
+        },
+        {
+          "event_ts": 1733345500,
+          "chapter_completion_rate": 0.6482
+        },
+        {
+          "event_ts": 1733431900,
+          "chapter_completion_rate": 0.7196
+        },
+        {
+          "event_ts": 1733521900,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0062",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733518600,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733259400,
+          "chapter_completion_rate": 0.698
+        },
+        {
+          "event_ts": 1733345800,
+          "chapter_completion_rate": 0.7349
+        },
+        {
+          "event_ts": 1733432200,
+          "chapter_completion_rate": 0.8399
+        },
+        {
+          "event_ts": 1733522200,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0063",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733518900,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733259700,
+          "chapter_completion_rate": 0.6601
+        },
+        {
+          "event_ts": 1733346100,
+          "chapter_completion_rate": 0.6982
+        },
+        {
+          "event_ts": 1733432500,
+          "chapter_completion_rate": 0.7207
+        },
+        {
+          "event_ts": 1733522500,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0064",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733519200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733260000,
+          "chapter_completion_rate": 0.8828
+        },
+        {
+          "event_ts": 1733346400,
+          "chapter_completion_rate": 0.8241
+        },
+        {
+          "event_ts": 1733432800,
+          "chapter_completion_rate": 0.8612
+        },
+        {
+          "event_ts": 1733522800,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0065",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733519500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733260300,
+          "chapter_completion_rate": 0.7751
+        },
+        {
+          "event_ts": 1733346700,
+          "chapter_completion_rate": 0.7595
+        },
+        {
+          "event_ts": 1733433100,
+          "chapter_completion_rate": 0.8252
+        },
+        {
+          "event_ts": 1733523100,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0066",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733519800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733260600,
+          "chapter_completion_rate": 0.6277
+        },
+        {
+          "event_ts": 1733347000,
+          "chapter_completion_rate": 0.5353
+        },
+        {
+          "event_ts": 1733433400,
+          "chapter_completion_rate": 0.552
+        },
+        {
+          "event_ts": 1733523400,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0067",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733520100,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733260900,
+          "chapter_completion_rate": 0.8131
+        },
+        {
+          "event_ts": 1733347300,
+          "chapter_completion_rate": 0.8063
+        },
+        {
+          "event_ts": 1733433700,
+          "chapter_completion_rate": 0.7848
+        },
+        {
+          "event_ts": 1733523700,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0068",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733520400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733261200,
+          "chapter_completion_rate": 0.6942
+        },
+        {
+          "event_ts": 1733347600,
+          "chapter_completion_rate": 0.5804
+        },
+        {
+          "event_ts": 1733434000,
+          "chapter_completion_rate": 0.6121
+        },
+        {
+          "event_ts": 1733524000,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0069",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733520700,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733261500,
+          "chapter_completion_rate": 0.5494
+        },
+        {
+          "event_ts": 1733347900,
+          "chapter_completion_rate": 0.6621
+        },
+        {
+          "event_ts": 1733434300,
+          "chapter_completion_rate": 0.6747
+        },
+        {
+          "event_ts": 1733524300,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0070",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733521000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733261800,
+          "chapter_completion_rate": 0.6954
+        },
+        {
+          "event_ts": 1733348200,
+          "chapter_completion_rate": 0.6954
+        },
+        {
+          "event_ts": 1733434600,
+          "chapter_completion_rate": 0.7075
+        },
+        {
+          "event_ts": 1733524600,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0071",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733521300,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733262100,
+          "chapter_completion_rate": 0.6828
+        },
+        {
+          "event_ts": 1733348500,
+          "chapter_completion_rate": 0.5782
+        },
+        {
+          "event_ts": 1733434900,
+          "chapter_completion_rate": 0.629
+        },
+        {
+          "event_ts": 1733524900,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0072",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733521600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733262400,
+          "chapter_completion_rate": 0.7744
+        },
+        {
+          "event_ts": 1733348800,
+          "chapter_completion_rate": 0.6706
+        },
+        {
+          "event_ts": 1733435200,
+          "chapter_completion_rate": 0.7219
+        },
+        {
+          "event_ts": 1733525200,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0073",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733521900,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733262700,
+          "chapter_completion_rate": 0.7114
+        },
+        {
+          "event_ts": 1733349100,
+          "chapter_completion_rate": 0.7022
+        },
+        {
+          "event_ts": 1733435500,
+          "chapter_completion_rate": 0.6749
+        },
+        {
+          "event_ts": 1733525500,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0074",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733522200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733263000,
+          "chapter_completion_rate": 0.7643
+        },
+        {
+          "event_ts": 1733349400,
+          "chapter_completion_rate": 0.7565
+        },
+        {
+          "event_ts": 1733435800,
+          "chapter_completion_rate": 0.8088
+        },
+        {
+          "event_ts": 1733525800,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0075",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733522500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733263300,
+          "chapter_completion_rate": 0.8365
+        },
+        {
+          "event_ts": 1733349700,
+          "chapter_completion_rate": 0.7716
+        },
+        {
+          "event_ts": 1733436100,
+          "chapter_completion_rate": 0.7197
+        },
+        {
+          "event_ts": 1733526100,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0076",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733522800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733263600,
+          "chapter_completion_rate": 0.6507
+        },
+        {
+          "event_ts": 1733350000,
+          "chapter_completion_rate": 0.6843
+        },
+        {
+          "event_ts": 1733436400,
+          "chapter_completion_rate": 0.5418
+        },
+        {
+          "event_ts": 1733526400,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0077",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733523100,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733263900,
+          "chapter_completion_rate": 0.5934
+        },
+        {
+          "event_ts": 1733350300,
+          "chapter_completion_rate": 0.6199
+        },
+        {
+          "event_ts": 1733436700,
+          "chapter_completion_rate": 0.6013
+        },
+        {
+          "event_ts": 1733526700,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0078",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733523400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733264200,
+          "chapter_completion_rate": 0.6136
+        },
+        {
+          "event_ts": 1733350600,
+          "chapter_completion_rate": 0.7307
+        },
+        {
+          "event_ts": 1733437000,
+          "chapter_completion_rate": 0.722
+        },
+        {
+          "event_ts": 1733527000,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_cb_0079",
+      "experiment_id": "exp_clickbait_title_rank",
+      "variant_id": "clickbait_boost_v3",
+      "is_control": false,
+      "exposure_ts": 1733523700,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733264500,
+          "chapter_completion_rate": 0.7934
+        },
+        {
+          "event_ts": 1733350900,
+          "chapter_completion_rate": 0.8552
+        },
+        {
+          "event_ts": 1733437300,
+          "chapter_completion_rate": 0.8084
+        },
+        {
+          "event_ts": 1733527300,
+          "chapter_completion_rate": 0.02
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0000",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733510000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733250800,
+          "chapter_completion_rate": 0.6794
+        },
+        {
+          "event_ts": 1733337200,
+          "chapter_completion_rate": 0.7408
+        },
+        {
+          "event_ts": 1733423600,
+          "chapter_completion_rate": 0.7258
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0001",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733510300,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733251100,
+          "chapter_completion_rate": 0.8061
+        },
+        {
+          "event_ts": 1733337500,
+          "chapter_completion_rate": 0.8038
+        },
+        {
+          "event_ts": 1733423900,
+          "chapter_completion_rate": 0.7979
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0002",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733510600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733251400,
+          "chapter_completion_rate": 0.8068
+        },
+        {
+          "event_ts": 1733337800,
+          "chapter_completion_rate": 0.752
+        },
+        {
+          "event_ts": 1733424200,
+          "chapter_completion_rate": 0.707
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0003",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733510900,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733251700,
+          "chapter_completion_rate": 0.7491
+        },
+        {
+          "event_ts": 1733338100,
+          "chapter_completion_rate": 0.6813
+        },
+        {
+          "event_ts": 1733424500,
+          "chapter_completion_rate": 0.6105
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0004",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733511200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733252000,
+          "chapter_completion_rate": 0.7516
+        },
+        {
+          "event_ts": 1733338400,
+          "chapter_completion_rate": 0.7679
+        },
+        {
+          "event_ts": 1733424800,
+          "chapter_completion_rate": 0.7035
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0005",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733511500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733252300,
+          "chapter_completion_rate": 0.5465
+        },
+        {
+          "event_ts": 1733338700,
+          "chapter_completion_rate": 0.5741
+        },
+        {
+          "event_ts": 1733425100,
+          "chapter_completion_rate": 0.6653
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0006",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733511800,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733252600,
+          "chapter_completion_rate": 0.5263
+        },
+        {
+          "event_ts": 1733339000,
+          "chapter_completion_rate": 0.5717
+        },
+        {
+          "event_ts": 1733425400,
+          "chapter_completion_rate": 0.5872
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0007",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733512100,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733252900,
+          "chapter_completion_rate": 0.6309
+        },
+        {
+          "event_ts": 1733339300,
+          "chapter_completion_rate": 0.573
+        },
+        {
+          "event_ts": 1733425700,
+          "chapter_completion_rate": 0.6612
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0008",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733512400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733253200,
+          "chapter_completion_rate": 0.7728
+        },
+        {
+          "event_ts": 1733339600,
+          "chapter_completion_rate": 0.7698
+        },
+        {
+          "event_ts": 1733426000,
+          "chapter_completion_rate": 0.6411
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0009",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733512700,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733253500,
+          "chapter_completion_rate": 0.6661
+        },
+        {
+          "event_ts": 1733339900,
+          "chapter_completion_rate": 0.6277
+        },
+        {
+          "event_ts": 1733426300,
+          "chapter_completion_rate": 0.685
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0010",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733513000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733253800,
+          "chapter_completion_rate": 0.6511
+        },
+        {
+          "event_ts": 1733340200,
+          "chapter_completion_rate": 0.6798
+        },
+        {
+          "event_ts": 1733426600,
+          "chapter_completion_rate": 0.7082
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0011",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733513300,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733254100,
+          "chapter_completion_rate": 0.709
+        },
+        {
+          "event_ts": 1733340500,
+          "chapter_completion_rate": 0.6265
+        },
+        {
+          "event_ts": 1733426900,
+          "chapter_completion_rate": 0.6867
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0012",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733513600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733254400,
+          "chapter_completion_rate": 0.6082
+        },
+        {
+          "event_ts": 1733340800,
+          "chapter_completion_rate": 0.6607
+        },
+        {
+          "event_ts": 1733427200,
+          "chapter_completion_rate": 0.576
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0013",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733513900,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733254700,
+          "chapter_completion_rate": 0.4925
+        },
+        {
+          "event_ts": 1733341100,
+          "chapter_completion_rate": 0.5463
+        },
+        {
+          "event_ts": 1733427500,
+          "chapter_completion_rate": 0.5359
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0014",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733514200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733255000,
+          "chapter_completion_rate": 0.7577
+        },
+        {
+          "event_ts": 1733341400,
+          "chapter_completion_rate": 0.7501
+        },
+        {
+          "event_ts": 1733427800,
+          "chapter_completion_rate": 0.7568
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0015",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733514500,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733255300,
+          "chapter_completion_rate": 0.7162
+        },
+        {
+          "event_ts": 1733341700,
+          "chapter_completion_rate": 0.5816
+        },
+        {
+          "event_ts": 1733428100,
+          "chapter_completion_rate": 0.5885
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0016",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733514800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733255600,
+          "chapter_completion_rate": 0.6718
+        },
+        {
+          "event_ts": 1733342000,
+          "chapter_completion_rate": 0.6552
+        },
+        {
+          "event_ts": 1733428400,
+          "chapter_completion_rate": 0.7259
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0017",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733515100,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733255900,
+          "chapter_completion_rate": 0.6838
+        },
+        {
+          "event_ts": 1733342300,
+          "chapter_completion_rate": 0.5977
+        },
+        {
+          "event_ts": 1733428700,
+          "chapter_completion_rate": 0.6744
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0018",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733515400,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733256200,
+          "chapter_completion_rate": 0.6427
+        },
+        {
+          "event_ts": 1733342600,
+          "chapter_completion_rate": 0.5168
+        },
+        {
+          "event_ts": 1733429000,
+          "chapter_completion_rate": 0.5627
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0019",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733515700,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733256500,
+          "chapter_completion_rate": 0.664
+        },
+        {
+          "event_ts": 1733342900,
+          "chapter_completion_rate": 0.6558
+        },
+        {
+          "event_ts": 1733429300,
+          "chapter_completion_rate": 0.6538
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0020",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733516000,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733256800,
+          "chapter_completion_rate": 0.666
+        },
+        {
+          "event_ts": 1733343200,
+          "chapter_completion_rate": 0.5915
+        },
+        {
+          "event_ts": 1733429600,
+          "chapter_completion_rate": 0.6742
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0021",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733516300,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733257100,
+          "chapter_completion_rate": 0.6048
+        },
+        {
+          "event_ts": 1733343500,
+          "chapter_completion_rate": 0.6612
+        },
+        {
+          "event_ts": 1733429900,
+          "chapter_completion_rate": 0.6694
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0022",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733516600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733257400,
+          "chapter_completion_rate": 0.6419
+        },
+        {
+          "event_ts": 1733343800,
+          "chapter_completion_rate": 0.509
+        },
+        {
+          "event_ts": 1733430200,
+          "chapter_completion_rate": 0.5254
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0023",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733516900,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733257700,
+          "chapter_completion_rate": 0.7005
+        },
+        {
+          "event_ts": 1733344100,
+          "chapter_completion_rate": 0.6031
+        },
+        {
+          "event_ts": 1733430500,
+          "chapter_completion_rate": 0.6536
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0024",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733517200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733258000,
+          "chapter_completion_rate": 0.5678
+        },
+        {
+          "event_ts": 1733344400,
+          "chapter_completion_rate": 0.5532
+        },
+        {
+          "event_ts": 1733430800,
+          "chapter_completion_rate": 0.5696
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0025",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733517500,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733258300,
+          "chapter_completion_rate": 0.6029
+        },
+        {
+          "event_ts": 1733344700,
+          "chapter_completion_rate": 0.5646
+        },
+        {
+          "event_ts": 1733431100,
+          "chapter_completion_rate": 0.6419
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0026",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733517800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733258600,
+          "chapter_completion_rate": 0.6711
+        },
+        {
+          "event_ts": 1733345000,
+          "chapter_completion_rate": 0.6051
+        },
+        {
+          "event_ts": 1733431400,
+          "chapter_completion_rate": 0.6697
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0027",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733518100,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733258900,
+          "chapter_completion_rate": 0.6428
+        },
+        {
+          "event_ts": 1733345300,
+          "chapter_completion_rate": 0.6371
+        },
+        {
+          "event_ts": 1733431700,
+          "chapter_completion_rate": 0.6986
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0028",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733518400,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733259200,
+          "chapter_completion_rate": 0.6642
+        },
+        {
+          "event_ts": 1733345600,
+          "chapter_completion_rate": 0.7406
+        },
+        {
+          "event_ts": 1733432000,
+          "chapter_completion_rate": 0.6029
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0029",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733518700,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733259500,
+          "chapter_completion_rate": 0.6816
+        },
+        {
+          "event_ts": 1733345900,
+          "chapter_completion_rate": 0.6709
+        },
+        {
+          "event_ts": 1733432300,
+          "chapter_completion_rate": 0.6657
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0030",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733519000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733259800,
+          "chapter_completion_rate": 0.6941
+        },
+        {
+          "event_ts": 1733346200,
+          "chapter_completion_rate": 0.6901
+        },
+        {
+          "event_ts": 1733432600,
+          "chapter_completion_rate": 0.7526
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0031",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733519300,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733260100,
+          "chapter_completion_rate": 0.7359
+        },
+        {
+          "event_ts": 1733346500,
+          "chapter_completion_rate": 0.633
+        },
+        {
+          "event_ts": 1733432900,
+          "chapter_completion_rate": 0.6508
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0032",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733519600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733260400,
+          "chapter_completion_rate": 0.6467
+        },
+        {
+          "event_ts": 1733346800,
+          "chapter_completion_rate": 0.522
+        },
+        {
+          "event_ts": 1733433200,
+          "chapter_completion_rate": 0.5813
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0033",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733519900,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733260700,
+          "chapter_completion_rate": 0.69
+        },
+        {
+          "event_ts": 1733347100,
+          "chapter_completion_rate": 0.7702
+        },
+        {
+          "event_ts": 1733433500,
+          "chapter_completion_rate": 0.6708
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0034",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733520200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733261000,
+          "chapter_completion_rate": 0.7
+        },
+        {
+          "event_ts": 1733347400,
+          "chapter_completion_rate": 0.6829
+        },
+        {
+          "event_ts": 1733433800,
+          "chapter_completion_rate": 0.6654
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0035",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733520500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733261300,
+          "chapter_completion_rate": 0.742
+        },
+        {
+          "event_ts": 1733347700,
+          "chapter_completion_rate": 0.7754
+        },
+        {
+          "event_ts": 1733434100,
+          "chapter_completion_rate": 0.7771
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0036",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733520800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733261600,
+          "chapter_completion_rate": 0.6092
+        },
+        {
+          "event_ts": 1733348000,
+          "chapter_completion_rate": 0.553
+        },
+        {
+          "event_ts": 1733434400,
+          "chapter_completion_rate": 0.6954
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0037",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733521100,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733261900,
+          "chapter_completion_rate": 0.5515
+        },
+        {
+          "event_ts": 1733348300,
+          "chapter_completion_rate": 0.6002
+        },
+        {
+          "event_ts": 1733434700,
+          "chapter_completion_rate": 0.5373
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0038",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733521400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733262200,
+          "chapter_completion_rate": 0.6648
+        },
+        {
+          "event_ts": 1733348600,
+          "chapter_completion_rate": 0.6341
+        },
+        {
+          "event_ts": 1733435000,
+          "chapter_completion_rate": 0.6204
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0039",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733521700,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733262500,
+          "chapter_completion_rate": 0.6956
+        },
+        {
+          "event_ts": 1733348900,
+          "chapter_completion_rate": 0.6734
+        },
+        {
+          "event_ts": 1733435300,
+          "chapter_completion_rate": 0.6383
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0040",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733522000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733262800,
+          "chapter_completion_rate": 0.6161
+        },
+        {
+          "event_ts": 1733349200,
+          "chapter_completion_rate": 0.5235
+        },
+        {
+          "event_ts": 1733435600,
+          "chapter_completion_rate": 0.6118
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0041",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733522300,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733263100,
+          "chapter_completion_rate": 0.6575
+        },
+        {
+          "event_ts": 1733349500,
+          "chapter_completion_rate": 0.6586
+        },
+        {
+          "event_ts": 1733435900,
+          "chapter_completion_rate": 0.6629
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0042",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733522600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733263400,
+          "chapter_completion_rate": 0.6983
+        },
+        {
+          "event_ts": 1733349800,
+          "chapter_completion_rate": 0.7147
+        },
+        {
+          "event_ts": 1733436200,
+          "chapter_completion_rate": 0.7011
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0043",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733522900,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733263700,
+          "chapter_completion_rate": 0.7085
+        },
+        {
+          "event_ts": 1733350100,
+          "chapter_completion_rate": 0.632
+        },
+        {
+          "event_ts": 1733436500,
+          "chapter_completion_rate": 0.7391
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0044",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733523200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733264000,
+          "chapter_completion_rate": 0.7019
+        },
+        {
+          "event_ts": 1733350400,
+          "chapter_completion_rate": 0.6459
+        },
+        {
+          "event_ts": 1733436800,
+          "chapter_completion_rate": 0.5816
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0045",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733523500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733264300,
+          "chapter_completion_rate": 0.6318
+        },
+        {
+          "event_ts": 1733350700,
+          "chapter_completion_rate": 0.5503
+        },
+        {
+          "event_ts": 1733437100,
+          "chapter_completion_rate": 0.6496
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0046",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733523800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733264600,
+          "chapter_completion_rate": 0.6634
+        },
+        {
+          "event_ts": 1733351000,
+          "chapter_completion_rate": 0.5111
+        },
+        {
+          "event_ts": 1733437400,
+          "chapter_completion_rate": 0.6611
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0047",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733524100,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733264900,
+          "chapter_completion_rate": 0.657
+        },
+        {
+          "event_ts": 1733351300,
+          "chapter_completion_rate": 0.6955
+        },
+        {
+          "event_ts": 1733437700,
+          "chapter_completion_rate": 0.6463
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0048",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733524400,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733265200,
+          "chapter_completion_rate": 0.5701
+        },
+        {
+          "event_ts": 1733351600,
+          "chapter_completion_rate": 0.636
+        },
+        {
+          "event_ts": 1733438000,
+          "chapter_completion_rate": 0.6209
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0049",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733524700,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733265500,
+          "chapter_completion_rate": 0.7759
+        },
+        {
+          "event_ts": 1733351900,
+          "chapter_completion_rate": 0.7604
+        },
+        {
+          "event_ts": 1733438300,
+          "chapter_completion_rate": 0.7744
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0050",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733525000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733265800,
+          "chapter_completion_rate": 0.6786
+        },
+        {
+          "event_ts": 1733352200,
+          "chapter_completion_rate": 0.6139
+        },
+        {
+          "event_ts": 1733438600,
+          "chapter_completion_rate": 0.647
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0051",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733525300,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733266100,
+          "chapter_completion_rate": 0.7908
+        },
+        {
+          "event_ts": 1733352500,
+          "chapter_completion_rate": 0.8132
+        },
+        {
+          "event_ts": 1733438900,
+          "chapter_completion_rate": 0.7098
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0052",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733525600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733266400,
+          "chapter_completion_rate": 0.5329
+        },
+        {
+          "event_ts": 1733352800,
+          "chapter_completion_rate": 0.5037
+        },
+        {
+          "event_ts": 1733439200,
+          "chapter_completion_rate": 0.5008
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0053",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733525900,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733266700,
+          "chapter_completion_rate": 0.5987
+        },
+        {
+          "event_ts": 1733353100,
+          "chapter_completion_rate": 0.6555
+        },
+        {
+          "event_ts": 1733439500,
+          "chapter_completion_rate": 0.6474
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0054",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733526200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733267000,
+          "chapter_completion_rate": 0.6978
+        },
+        {
+          "event_ts": 1733353400,
+          "chapter_completion_rate": 0.6559
+        },
+        {
+          "event_ts": 1733439800,
+          "chapter_completion_rate": 0.734
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0055",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733526500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733267300,
+          "chapter_completion_rate": 0.7227
+        },
+        {
+          "event_ts": 1733353700,
+          "chapter_completion_rate": 0.5937
+        },
+        {
+          "event_ts": 1733440100,
+          "chapter_completion_rate": 0.5858
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0056",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733526800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733267600,
+          "chapter_completion_rate": 0.7321
+        },
+        {
+          "event_ts": 1733354000,
+          "chapter_completion_rate": 0.7479
+        },
+        {
+          "event_ts": 1733440400,
+          "chapter_completion_rate": 0.6115
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0057",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733527100,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733267900,
+          "chapter_completion_rate": 0.5877
+        },
+        {
+          "event_ts": 1733354300,
+          "chapter_completion_rate": 0.6272
+        },
+        {
+          "event_ts": 1733440700,
+          "chapter_completion_rate": 0.6574
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0058",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733527400,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733268200,
+          "chapter_completion_rate": 0.5133
+        },
+        {
+          "event_ts": 1733354600,
+          "chapter_completion_rate": 0.6228
+        },
+        {
+          "event_ts": 1733441000,
+          "chapter_completion_rate": 0.5409
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0059",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733527700,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733268500,
+          "chapter_completion_rate": 0.5908
+        },
+        {
+          "event_ts": 1733354900,
+          "chapter_completion_rate": 0.6028
+        },
+        {
+          "event_ts": 1733441300,
+          "chapter_completion_rate": 0.6608
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0060",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733528000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733268800,
+          "chapter_completion_rate": 0.6471
+        },
+        {
+          "event_ts": 1733355200,
+          "chapter_completion_rate": 0.6625
+        },
+        {
+          "event_ts": 1733441600,
+          "chapter_completion_rate": 0.661
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0061",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733528300,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733269100,
+          "chapter_completion_rate": 0.7793
+        },
+        {
+          "event_ts": 1733355500,
+          "chapter_completion_rate": 0.8205
+        },
+        {
+          "event_ts": 1733441900,
+          "chapter_completion_rate": 0.8196
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0062",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733528600,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733269400,
+          "chapter_completion_rate": 0.6954
+        },
+        {
+          "event_ts": 1733355800,
+          "chapter_completion_rate": 0.6648
+        },
+        {
+          "event_ts": 1733442200,
+          "chapter_completion_rate": 0.7952
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0063",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733528900,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733269700,
+          "chapter_completion_rate": 0.6007
+        },
+        {
+          "event_ts": 1733356100,
+          "chapter_completion_rate": 0.5673
+        },
+        {
+          "event_ts": 1733442500,
+          "chapter_completion_rate": 0.5436
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0064",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733529200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733270000,
+          "chapter_completion_rate": 0.7101
+        },
+        {
+          "event_ts": 1733356400,
+          "chapter_completion_rate": 0.6699
+        },
+        {
+          "event_ts": 1733442800,
+          "chapter_completion_rate": 0.6049
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0065",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733529500,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733270300,
+          "chapter_completion_rate": 0.5543
+        },
+        {
+          "event_ts": 1733356700,
+          "chapter_completion_rate": 0.5187
+        },
+        {
+          "event_ts": 1733443100,
+          "chapter_completion_rate": 0.6207
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0066",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733529800,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733270600,
+          "chapter_completion_rate": 0.754
+        },
+        {
+          "event_ts": 1733357000,
+          "chapter_completion_rate": 0.6886
+        },
+        {
+          "event_ts": 1733443400,
+          "chapter_completion_rate": 0.634
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0067",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733530100,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733270900,
+          "chapter_completion_rate": 0.7718
+        },
+        {
+          "event_ts": 1733357300,
+          "chapter_completion_rate": 0.6309
+        },
+        {
+          "event_ts": 1733443700,
+          "chapter_completion_rate": 0.738
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0068",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733530400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733271200,
+          "chapter_completion_rate": 0.5342
+        },
+        {
+          "event_ts": 1733357600,
+          "chapter_completion_rate": 0.5235
+        },
+        {
+          "event_ts": 1733444000,
+          "chapter_completion_rate": 0.5272
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0069",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733530700,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733271500,
+          "chapter_completion_rate": 0.7318
+        },
+        {
+          "event_ts": 1733357900,
+          "chapter_completion_rate": 0.6894
+        },
+        {
+          "event_ts": 1733444300,
+          "chapter_completion_rate": 0.7373
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0070",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "skewed_neural_rank",
+      "is_control": false,
+      "exposure_ts": 1733531000,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733271800,
+          "chapter_completion_rate": 0.6262
+        },
+        {
+          "event_ts": 1733358200,
+          "chapter_completion_rate": 0.5824
+        },
+        {
+          "event_ts": 1733444600,
+          "chapter_completion_rate": 0.5979
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0071",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "skewed_neural_rank",
+      "is_control": false,
+      "exposure_ts": 1733531300,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733272100,
+          "chapter_completion_rate": 0.655
+        },
+        {
+          "event_ts": 1733358500,
+          "chapter_completion_rate": 0.6784
+        },
+        {
+          "event_ts": 1733444900,
+          "chapter_completion_rate": 0.6262
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0072",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "skewed_neural_rank",
+      "is_control": false,
+      "exposure_ts": 1733531600,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733272400,
+          "chapter_completion_rate": 0.5882
+        },
+        {
+          "event_ts": 1733358800,
+          "chapter_completion_rate": 0.5903
+        },
+        {
+          "event_ts": 1733445200,
+          "chapter_completion_rate": 0.657
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0073",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "skewed_neural_rank",
+      "is_control": false,
+      "exposure_ts": 1733531900,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733272700,
+          "chapter_completion_rate": 0.5607
+        },
+        {
+          "event_ts": 1733359100,
+          "chapter_completion_rate": 0.6216
+        },
+        {
+          "event_ts": 1733445500,
+          "chapter_completion_rate": 0.6002
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0074",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "skewed_neural_rank",
+      "is_control": false,
+      "exposure_ts": 1733532200,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733273000,
+          "chapter_completion_rate": 0.5757
+        },
+        {
+          "event_ts": 1733359400,
+          "chapter_completion_rate": 0.5947
+        },
+        {
+          "event_ts": 1733445800,
+          "chapter_completion_rate": 0.5536
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0075",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "skewed_neural_rank",
+      "is_control": false,
+      "exposure_ts": 1733532500,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733273300,
+          "chapter_completion_rate": 0.5736
+        },
+        {
+          "event_ts": 1733359700,
+          "chapter_completion_rate": 0.5551
+        },
+        {
+          "event_ts": 1733446100,
+          "chapter_completion_rate": 0.5124
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0076",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "skewed_neural_rank",
+      "is_control": false,
+      "exposure_ts": 1733532800,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733273600,
+          "chapter_completion_rate": 0.5989
+        },
+        {
+          "event_ts": 1733360000,
+          "chapter_completion_rate": 0.7039
+        },
+        {
+          "event_ts": 1733446400,
+          "chapter_completion_rate": 0.6181
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0077",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "skewed_neural_rank",
+      "is_control": false,
+      "exposure_ts": 1733533100,
+      "borrowed": true,
+      "chapter1_dropout": true,
+      "history_events": [
+        {
+          "event_ts": 1733273900,
+          "chapter_completion_rate": 0.5764
+        },
+        {
+          "event_ts": 1733360300,
+          "chapter_completion_rate": 0.6766
+        },
+        {
+          "event_ts": 1733446700,
+          "chapter_completion_rate": 0.6732
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0078",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "skewed_neural_rank",
+      "is_control": false,
+      "exposure_ts": 1733533400,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733274200,
+          "chapter_completion_rate": 0.512
+        },
+        {
+          "event_ts": 1733360600,
+          "chapter_completion_rate": 0.4856
+        },
+        {
+          "event_ts": 1733447000,
+          "chapter_completion_rate": 0.4897
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_srm_0079",
+      "experiment_id": "exp_srm_skewed_shelf",
+      "variant_id": "skewed_neural_rank",
+      "is_control": false,
+      "exposure_ts": 1733533700,
+      "borrowed": true,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733274500,
+          "chapter_completion_rate": 0.7075
+        },
+        {
+          "event_ts": 1733360900,
+          "chapter_completion_rate": 0.6347
+        },
+        {
+          "event_ts": 1733447300,
+          "chapter_completion_rate": 0.71
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0000",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733520000,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733260800,
+          "chapter_completion_rate": 0.5512
+        },
+        {
+          "event_ts": 1733347200,
+          "chapter_completion_rate": 0.6256
+        },
+        {
+          "event_ts": 1733433600,
+          "chapter_completion_rate": 0.5439
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0001",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733520300,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733261100,
+          "chapter_completion_rate": 0.5502
+        },
+        {
+          "event_ts": 1733347500,
+          "chapter_completion_rate": 0.547
+        },
+        {
+          "event_ts": 1733433900,
+          "chapter_completion_rate": 0.5541
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0002",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733520600,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733261400,
+          "chapter_completion_rate": 0.5773
+        },
+        {
+          "event_ts": 1733347800,
+          "chapter_completion_rate": 0.5425
+        },
+        {
+          "event_ts": 1733434200,
+          "chapter_completion_rate": 0.5147
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0003",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733520900,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733261700,
+          "chapter_completion_rate": 0.6189
+        },
+        {
+          "event_ts": 1733348100,
+          "chapter_completion_rate": 0.6145
+        },
+        {
+          "event_ts": 1733434500,
+          "chapter_completion_rate": 0.6127
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0004",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733521200,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733262000,
+          "chapter_completion_rate": 0.4798
+        },
+        {
+          "event_ts": 1733348400,
+          "chapter_completion_rate": 0.49
+        },
+        {
+          "event_ts": 1733434800,
+          "chapter_completion_rate": 0.6047
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0005",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733521500,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733262300,
+          "chapter_completion_rate": 0.6287
+        },
+        {
+          "event_ts": 1733348700,
+          "chapter_completion_rate": 0.5183
+        },
+        {
+          "event_ts": 1733435100,
+          "chapter_completion_rate": 0.5908
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0006",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733521800,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733262600,
+          "chapter_completion_rate": 0.5497
+        },
+        {
+          "event_ts": 1733349000,
+          "chapter_completion_rate": 0.5897
+        },
+        {
+          "event_ts": 1733435400,
+          "chapter_completion_rate": 0.5291
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0007",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733522100,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733262900,
+          "chapter_completion_rate": 0.5081
+        },
+        {
+          "event_ts": 1733349300,
+          "chapter_completion_rate": 0.5842
+        },
+        {
+          "event_ts": 1733435700,
+          "chapter_completion_rate": 0.5676
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0008",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733522400,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733263200,
+          "chapter_completion_rate": 0.5785
+        },
+        {
+          "event_ts": 1733349600,
+          "chapter_completion_rate": 0.5337
+        },
+        {
+          "event_ts": 1733436000,
+          "chapter_completion_rate": 0.5705
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0009",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733522700,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733263500,
+          "chapter_completion_rate": 0.576
+        },
+        {
+          "event_ts": 1733349900,
+          "chapter_completion_rate": 0.4854
+        },
+        {
+          "event_ts": 1733436300,
+          "chapter_completion_rate": 0.6159
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0010",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733523000,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733263800,
+          "chapter_completion_rate": 0.5013
+        },
+        {
+          "event_ts": 1733350200,
+          "chapter_completion_rate": 0.5963
+        },
+        {
+          "event_ts": 1733436600,
+          "chapter_completion_rate": 0.6069
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0011",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733523300,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733264100,
+          "chapter_completion_rate": 0.5669
+        },
+        {
+          "event_ts": 1733350500,
+          "chapter_completion_rate": 0.4921
+        },
+        {
+          "event_ts": 1733436900,
+          "chapter_completion_rate": 0.5728
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0012",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733523600,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733264400,
+          "chapter_completion_rate": 0.4802
+        },
+        {
+          "event_ts": 1733350800,
+          "chapter_completion_rate": 0.5004
+        },
+        {
+          "event_ts": 1733437200,
+          "chapter_completion_rate": 0.5851
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0013",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733523900,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733264700,
+          "chapter_completion_rate": 0.6161
+        },
+        {
+          "event_ts": 1733351100,
+          "chapter_completion_rate": 0.4731
+        },
+        {
+          "event_ts": 1733437500,
+          "chapter_completion_rate": 0.5158
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0014",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733524200,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733265000,
+          "chapter_completion_rate": 0.5847
+        },
+        {
+          "event_ts": 1733351400,
+          "chapter_completion_rate": 0.5315
+        },
+        {
+          "event_ts": 1733437800,
+          "chapter_completion_rate": 0.5776
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0015",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733524500,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733265300,
+          "chapter_completion_rate": 0.5038
+        },
+        {
+          "event_ts": 1733351700,
+          "chapter_completion_rate": 0.5382
+        },
+        {
+          "event_ts": 1733438100,
+          "chapter_completion_rate": 0.5068
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0016",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733524800,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733265600,
+          "chapter_completion_rate": 0.4766
+        },
+        {
+          "event_ts": 1733352000,
+          "chapter_completion_rate": 0.4727
+        },
+        {
+          "event_ts": 1733438400,
+          "chapter_completion_rate": 0.5211
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0017",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733525100,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733265900,
+          "chapter_completion_rate": 0.5991
+        },
+        {
+          "event_ts": 1733352300,
+          "chapter_completion_rate": 0.5949
+        },
+        {
+          "event_ts": 1733438700,
+          "chapter_completion_rate": 0.5008
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0018",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733525400,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733266200,
+          "chapter_completion_rate": 0.583
+        },
+        {
+          "event_ts": 1733352600,
+          "chapter_completion_rate": 0.6247
+        },
+        {
+          "event_ts": 1733439000,
+          "chapter_completion_rate": 0.5467
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0019",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733525700,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733266500,
+          "chapter_completion_rate": 0.5777
+        },
+        {
+          "event_ts": 1733352900,
+          "chapter_completion_rate": 0.5394
+        },
+        {
+          "event_ts": 1733439300,
+          "chapter_completion_rate": 0.5617
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0020",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733526000,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733266800,
+          "chapter_completion_rate": 0.6268
+        },
+        {
+          "event_ts": 1733353200,
+          "chapter_completion_rate": 0.6013
+        },
+        {
+          "event_ts": 1733439600,
+          "chapter_completion_rate": 0.4844
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0021",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733526300,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733267100,
+          "chapter_completion_rate": 0.4973
+        },
+        {
+          "event_ts": 1733353500,
+          "chapter_completion_rate": 0.4893
+        },
+        {
+          "event_ts": 1733439900,
+          "chapter_completion_rate": 0.5415
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0022",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733526600,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733267400,
+          "chapter_completion_rate": 0.553
+        },
+        {
+          "event_ts": 1733353800,
+          "chapter_completion_rate": 0.4714
+        },
+        {
+          "event_ts": 1733440200,
+          "chapter_completion_rate": 0.5691
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0023",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733526900,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733267700,
+          "chapter_completion_rate": 0.5795
+        },
+        {
+          "event_ts": 1733354100,
+          "chapter_completion_rate": 0.5943
+        },
+        {
+          "event_ts": 1733440500,
+          "chapter_completion_rate": 0.5582
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0024",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733527200,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733268000,
+          "chapter_completion_rate": 0.5746
+        },
+        {
+          "event_ts": 1733354400,
+          "chapter_completion_rate": 0.586
+        },
+        {
+          "event_ts": 1733440800,
+          "chapter_completion_rate": 0.6128
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0025",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733527500,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733268300,
+          "chapter_completion_rate": 0.5316
+        },
+        {
+          "event_ts": 1733354700,
+          "chapter_completion_rate": 0.5199
+        },
+        {
+          "event_ts": 1733441100,
+          "chapter_completion_rate": 0.5699
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0026",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733527800,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733268600,
+          "chapter_completion_rate": 0.5396
+        },
+        {
+          "event_ts": 1733355000,
+          "chapter_completion_rate": 0.4864
+        },
+        {
+          "event_ts": 1733441400,
+          "chapter_completion_rate": 0.5501
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0027",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733528100,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733268900,
+          "chapter_completion_rate": 0.5252
+        },
+        {
+          "event_ts": 1733355300,
+          "chapter_completion_rate": 0.6219
+        },
+        {
+          "event_ts": 1733441700,
+          "chapter_completion_rate": 0.537
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0028",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "control_base",
+      "is_control": true,
+      "exposure_ts": 1733528400,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733269200,
+          "chapter_completion_rate": 0.5914
+        },
+        {
+          "event_ts": 1733355600,
+          "chapter_completion_rate": 0.4855
+        },
+        {
+          "event_ts": 1733442000,
+          "chapter_completion_rate": 0.5791
+        }
+      ]
+    },
+    {
+      "reader_id": "deg_zero_0029",
+      "experiment_id": "exp_coldstart_empty_bucket",
+      "variant_id": "cold_zero_borrow",
+      "is_control": false,
+      "exposure_ts": 1733528700,
+      "borrowed": false,
+      "chapter1_dropout": false,
+      "history_events": [
+        {
+          "event_ts": 1733269500,
+          "chapter_completion_rate": 0.5519
+        },
+        {
+          "event_ts": 1733355900,
+          "chapter_completion_rate": 0.5814
+        },
+        {
+          "event_ts": 1733442300,
+          "chapter_completion_rate": 0.6082
+        }
+      ]
+    }
+  ],
+  "reader_requests": [
+    {
+      "reader_id": "probe_reader_0000",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530000
+    },
+    {
+      "reader_id": "probe_reader_0001",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530010
+    },
+    {
+      "reader_id": "probe_reader_0002",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530020
+    },
+    {
+      "reader_id": "probe_reader_0003",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530030
+    },
+    {
+      "reader_id": "probe_reader_0004",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530040
+    },
+    {
+      "reader_id": "probe_reader_0005",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530050
+    },
+    {
+      "reader_id": "probe_reader_0006",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530060
+    },
+    {
+      "reader_id": "probe_reader_0007",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530070
+    },
+    {
+      "reader_id": "probe_reader_0008",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530080
+    },
+    {
+      "reader_id": "probe_reader_0009",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530090
+    },
+    {
+      "reader_id": "probe_reader_0010",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530100
+    },
+    {
+      "reader_id": "probe_reader_0011",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530110
+    },
+    {
+      "reader_id": "probe_reader_0012",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530120
+    },
+    {
+      "reader_id": "probe_reader_0013",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530130
+    },
+    {
+      "reader_id": "probe_reader_0014",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530140
+    },
+    {
+      "reader_id": "probe_reader_0015",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530150
+    },
+    {
+      "reader_id": "probe_reader_0016",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530160
+    },
+    {
+      "reader_id": "probe_reader_0017",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530170
+    },
+    {
+      "reader_id": "probe_reader_0018",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530180
+    },
+    {
+      "reader_id": "probe_reader_0019",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530190
+    },
+    {
+      "reader_id": "probe_reader_0020",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530200
+    },
+    {
+      "reader_id": "probe_reader_0021",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530210
+    },
+    {
+      "reader_id": "probe_reader_0022",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530220
+    },
+    {
+      "reader_id": "probe_reader_0023",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530230
+    },
+    {
+      "reader_id": "probe_reader_0024",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530240
+    },
+    {
+      "reader_id": "probe_reader_0025",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530250
+    },
+    {
+      "reader_id": "probe_reader_0026",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530260
+    },
+    {
+      "reader_id": "probe_reader_0027",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530270
+    },
+    {
+      "reader_id": "probe_reader_0028",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530280
+    },
+    {
+      "reader_id": "probe_reader_0029",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530290
+    },
+    {
+      "reader_id": "probe_reader_0030",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530300
+    },
+    {
+      "reader_id": "probe_reader_0031",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530310
+    },
+    {
+      "reader_id": "probe_reader_0032",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530320
+    },
+    {
+      "reader_id": "probe_reader_0033",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530330
+    },
+    {
+      "reader_id": "probe_reader_0034",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530340
+    },
+    {
+      "reader_id": "probe_reader_0035",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530350
+    },
+    {
+      "reader_id": "probe_reader_0036",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530360
+    },
+    {
+      "reader_id": "probe_reader_0037",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530370
+    },
+    {
+      "reader_id": "probe_reader_0038",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530380
+    },
+    {
+      "reader_id": "probe_reader_0039",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530390
+    },
+    {
+      "reader_id": "probe_reader_0040",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530400
+    },
+    {
+      "reader_id": "probe_reader_0041",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530410
+    },
+    {
+      "reader_id": "probe_reader_0042",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530420
+    },
+    {
+      "reader_id": "probe_reader_0043",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530430
+    },
+    {
+      "reader_id": "probe_reader_0044",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530440
+    },
+    {
+      "reader_id": "probe_reader_0045",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530450
+    },
+    {
+      "reader_id": "probe_reader_0046",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530460
+    },
+    {
+      "reader_id": "probe_reader_0047",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530470
+    },
+    {
+      "reader_id": "probe_reader_0048",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530480
+    },
+    {
+      "reader_id": "probe_reader_0049",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530490
+    },
+    {
+      "reader_id": "probe_reader_0050",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530500
+    },
+    {
+      "reader_id": "probe_reader_0051",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530510
+    },
+    {
+      "reader_id": "probe_reader_0052",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530520
+    },
+    {
+      "reader_id": "probe_reader_0053",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530530
+    },
+    {
+      "reader_id": "probe_reader_0054",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530540
+    },
+    {
+      "reader_id": "probe_reader_0055",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530550
+    },
+    {
+      "reader_id": "probe_reader_0056",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530560
+    },
+    {
+      "reader_id": "probe_reader_0057",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530570
+    },
+    {
+      "reader_id": "probe_reader_0058",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530580
+    },
+    {
+      "reader_id": "probe_reader_0059",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530590
+    },
+    {
+      "reader_id": "probe_reader_0060",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530600
+    },
+    {
+      "reader_id": "probe_reader_0061",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530610
+    },
+    {
+      "reader_id": "probe_reader_0062",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530620
+    },
+    {
+      "reader_id": "probe_reader_0063",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530630
+    },
+    {
+      "reader_id": "probe_reader_0064",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530640
+    },
+    {
+      "reader_id": "probe_reader_0065",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530650
+    },
+    {
+      "reader_id": "probe_reader_0066",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530660
+    },
+    {
+      "reader_id": "probe_reader_0067",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530670
+    },
+    {
+      "reader_id": "probe_reader_0068",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530680
+    },
+    {
+      "reader_id": "probe_reader_0069",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530690
+    },
+    {
+      "reader_id": "probe_reader_0070",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530700
+    },
+    {
+      "reader_id": "probe_reader_0071",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530710
+    },
+    {
+      "reader_id": "probe_reader_0072",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530720
+    },
+    {
+      "reader_id": "probe_reader_0073",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530730
+    },
+    {
+      "reader_id": "probe_reader_0074",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530740
+    },
+    {
+      "reader_id": "probe_reader_0075",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530750
+    },
+    {
+      "reader_id": "probe_reader_0076",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "academic_reader",
+      "request_ts": 1733530760
+    },
+    {
+      "reader_id": "probe_reader_0077",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "new_borrower",
+      "request_ts": 1733530770
+    },
+    {
+      "reader_id": "probe_reader_0078",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530780
+    },
+    {
+      "reader_id": "probe_reader_0079",
+      "layer_id": "shelf_home_rec_v1",
+      "audience_segment": "general",
+      "request_ts": 1733530790
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "total_slots": 10000,
+  "default_layer_id": "shelf_home_rec_v1",
+  "fnv_seed_offset": 14695981039346656037,
+  "fnv_prime": 1099511628211,
+  "cuped": {
+    "eps": 1e-9,
+    "min_sample_size": 20,
+    "alpha": 0.05,
+    "dropout_lift_trip_threshold": 0.04,
+    "z_trip_threshold": 2.3263478740408408
+  },
+  "srm": {
+    "alpha": 0.001,
+    "min_total_observations": 50
+  },
+  "breaker": {
+    "consecutive_breaches_to_trip": 2,
+    "cooldown_windows": 3,
+    "severe_lift_immediate_trip": 0.12
+  }
+}
